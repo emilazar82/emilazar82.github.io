@@ -1,11 +1,16 @@
-import * as THREE from 'three';
-import { baueFigur, studio } from './figur.js';
-import { Reflector } from './lib/Reflector.js';
-import { RoomEnvironment } from './lib/RoomEnvironment.js';
+import * as THREE from './lib/three.js';
+import { baueFigur, studio } from './figur.js?v=3';
+import { Reflector } from './lib/Reflector.js?v=3';
+import { RoomEnvironment } from './lib/RoomEnvironment.js?v=3';
 import SPIELE from './spiele.js';
 
 const $ = i => document.getElementById(i);
-const handy = matchMedia('(pointer:coarse)').matches;
+let halt = false;
+const handy = matchMedia('(pointer:coarse)').matches || (navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) < 900);
+// Sparbetrieb für schwächere Handys und nach einem Absturz der Grafik
+let spar = handy && ((navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4);
+try { if (sessionStorage.getItem('halle-spar')) spar = true; } catch (_) {}
+if (handy) document.documentElement.classList.add('handy');
 const ruhig = matchMedia('(prefers-reduced-motion:reduce)').matches;
 if (location.hash === '#alle') location.replace('regal/#alle');
 const N = SPIELE.length, RADIUS = 8.4, BOGEN = 162 * Math.PI / 180, LAUF = 6.95;
@@ -13,29 +18,33 @@ const farbe = c => new THREE.Color(c);
 
 /* ---------- Grundlage ---------- */
 let renderer;
-try { renderer = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true, powerPreference: 'high-performance' }); }
-catch (e) {
-  $('laden').innerHTML = '<b>3D geht hier nicht</b><span>Dein Browser zeigt keine 3D-Grafik an. Im Regal findest du alle Spiele.</span><a href="regal/">Zum Regal</a>';
-  throw e;
-}
-let schaerfe = Math.min(devicePixelRatio, handy ? 1.75 : 2);
+try { renderer = new THREE.WebGLRenderer({ canvas: $('c'), antialias: !spar, powerPreference: 'high-performance' }); }
+catch (e) { window.notfall(); throw e; }
+let schaerfe = Math.min(devicePixelRatio, spar ? 1.25 : handy ? 1.6 : 2);
 renderer.setPixelRatio(schaerfe);
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
-renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled = !spar;
+$('c').addEventListener('webglcontextlost', e => {
+  e.preventDefault(); halt = true; let schon = true;
+  try { schon = !!sessionStorage.getItem('halle-spar'); sessionStorage.setItem('halle-spar', '1'); } catch (_) {}
+  if (schon) window.notfall(); else location.reload();
+});
+// Ältere Grafikchips können nicht in Fließkomma-Bilder zeichnen: dann ohne Spiegelbilder
+const fein = renderer.extensions.has('EXT_color_buffer_float') || renderer.extensions.has('EXT_color_buffer_half_float');
+ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const szene = new THREE.Scene(); szene.background = farbe('#0a1420'); szene.fog = new THREE.Fog('#0a1420', 16, 34);
-const pm = new THREE.PMREMGenerator(renderer);
-szene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; szene.environmentIntensity = .34;
+if (fein) szene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture; szene.environmentIntensity = .34;
 const kamera = new THREE.PerspectiveCamera(45, 1, .1, 60);
 
 const lader = new THREE.LoadingManager();
 lader.onProgress = (_, da, alle) => { $('balken').style.width = Math.round(da / alle * 100) + '%'; };
 lader.onError = u => console.warn('Datei fehlt: ' + u);
 const TL = new THREE.TextureLoader(lader);
-const bild = u => { const t = TL.load(u); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
-function leinwand(w, h, malen) { const c = document.createElement('canvas'); c.width = w; c.height = h; malen(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+const bild = u => { const t = TL.load(u); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = handy ? 4 : 8; return t; };
+function leinwand(w, h, malen) { const c = document.createElement('canvas'); c.width = w; c.height = h; malen(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = handy ? 4 : 8; return t; }
 
 /* ---------- Licht ---------- */
-szene.add(new THREE.HemisphereLight('#a9c8ff', '#3a2030', .75));
+szene.add(new THREE.HemisphereLight('#a9c8ff', '#3a2030', fein ? .75 : 1.6));
 const sonne = new THREE.DirectionalLight('#fff0dc', 1.7); sonne.position.set(2.5, 9, 6); sonne.castShadow = true;
 sonne.shadow.mapSize.set(handy ? 1024 : 2048, handy ? 1024 : 2048);
 Object.assign(sonne.shadow.camera, { left: -10.5, right: 10.5, top: 10, bottom: -10, near: 1, far: 24 }); sonne.shadow.bias = -.0006; sonne.shadow.normalBias = .03;
@@ -44,7 +53,7 @@ const naheLicht = new THREE.PointLight('#fff', 0, 5, 1.6); szene.add(naheLicht);
 
 /* ---------- Boden: dunkler Terrazzo mit Intarsie, darüber die Spiegelung ---------- */
 const zufall = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(77);
-const bodenBild = leinwand(2048, 2048, (g, w) => {
+const bodenBild = leinwand(spar ? 1024 : 2048, spar ? 1024 : 2048, (g, w) => {
   g.fillStyle = '#14222f'; g.fillRect(0, 0, w, w);
   for (let i = 0; i < 9000; i++) { g.fillStyle = ['#1d3242', '#0f1b26', '#2a4353', '#3b2c3c', '#51606b'][i % 5]; const r = 1 + zufall() * 4; g.beginPath(); g.ellipse(zufall() * w, zufall() * w, r, r * (.4 + zufall() * .6), zufall() * 3, 0, 7); g.fill(); }
   g.translate(w / 2, w / 2); const e = w / 26; // 26 m Kantenlänge
@@ -80,7 +89,7 @@ const spiegel = new Reflector(new THREE.PlaneGeometry(26, 26), {
         #include <colorspace_fragment>
       }` }
 });
-spiegel.rotation.x = -Math.PI / 2; spiegel.position.y = .004;
+spiegel.visible = fein && !spar; spiegel.rotation.x = -Math.PI / 2; spiegel.position.y = .004;
 Object.assign(spiegel.material, { transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }); szene.add(spiegel);
 
 /* ---------- Wand, Neon, Schild ---------- */
@@ -166,9 +175,9 @@ const punkte = new THREE.Mesh(new THREE.CircleGeometry(7.2, 48), new THREE.MeshB
 /* ---------- Figur ---------- */
 const figur = new THREE.Group(); figur.position.set(0, 0, 3.2); figur.rotation.y = Math.PI; szene.add(figur);
 let robo, roboArt = '';
-const env = studio(renderer);
+const env = fein ? studio(renderer) : null;
 const blob = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.3), new THREE.MeshBasicMaterial({ color: '#000', alphaMap: glanz, transparent: true, opacity: .55, depthWrite: false })); blob.rotation.x = -Math.PI / 2; blob.position.y = .02; figur.add(blob);
-function waehle(art) { if (art === roboArt) return; roboArt = art; if (robo) figur.remove(robo.gruppe); robo = baueFigur(art, env); figur.add(robo.gruppe); robo.farbe(nah >= 0 ? SPIELE[nah].akz : '#ffc53a'); robo.geste('Wave'); }
+function waehle(art) { if (art === roboArt) return; roboArt = art; if (robo) figur.remove(robo.gruppe); robo = baueFigur(art, env, handy); figur.add(robo.gruppe); robo.farbe(nah >= 0 ? SPIELE[nah].akz : '#ffc53a'); robo.geste('Wave'); }
 const mach = n => robo.geste(n);
 
 /* ---------- Steuerung ---------- */
@@ -247,16 +256,25 @@ function schritt(dt) {
 waehle('arcade');
 function groesse() { const w = innerWidth, h = innerHeight; renderer.setPixelRatio(schaerfe); renderer.setSize(w, h, false); kamera.aspect = w / h; kamera.fov = w / h < .8 ? 58 : 46; kamera.updateProjectionMatrix(); }
 addEventListener('resize', groesse); groesse();
-let letzte = 0, bilder = 0, summe = 0, fertig = false, halt = false;
+let letzte = 0, bilder = 0, summe = 0, fertig = false;
 function lauf(t) {
   if (halt) return; requestAnimationFrame(lauf); const roh = (t - letzte) / 1000; letzte = t; if (!fertig || document.hidden) return;
   schritt(Math.min(roh, .05)); renderer.render(szene, kamera);
   // Läuft es zäh, wird schrittweise gespart
-  if (roh < .5) { summe += roh; if (++bilder === 70) { const fps = 70 / summe; bilder = summe = 0; if (fps < 42) { if (schaerfe > 1) { schaerfe = Math.max(1, schaerfe - .35); groesse(); } else if (spiegel.visible) spiegel.visible = false; } } }
+  if (roh < 2 && ++bilder > 5) {
+    summe += roh; const n = bilder - 5; if (n < 60 && summe < 1.5) return; const fps = n / summe; bilder = summe = 0; if (fps > 40) return;
+    if (fps < 22 && (spiegel.visible || renderer.shadowMap.enabled)) { spiegel.visible = false; sonne.castShadow = false; renderer.shadowMap.enabled = false; schaerfe = Math.min(schaerfe, 1.25); groesse(); }
+    else if (schaerfe > 1) { schaerfe = Math.max(1, schaerfe - .35); groesse(); } else if (spiegel.visible) spiegel.visible = false; else if (schaerfe > .7) { schaerfe = .7; groesse(); }
+  }
 }
-lader.onLoad = () => { if (fertig) return; schritt(0); for (let i = 0; i < 60; i++) schritt(.016); renderer.compile(szene, kamera); fertig = true; $('laden').classList.add('weg'); setTimeout(() => { $('laden').remove(); }, 700); mach('Wave'); ausHash(); };
+let offen = false;
+lader.onLoad = () => {
+  if (offen) return; offen = true; schritt(0); for (let i = 0; i < 60; i++) schritt(.016); $('info').textContent = 'Gleich geht es los';
+  const los = () => { if (fertig) return; try { renderer.render(szene, kamera); } catch (e) { window.notfall(); throw e; } fertig = window.halleFertig = true; $('laden').classList.add('weg'); setTimeout(() => $('laden').remove(), 700); mach('Wave'); ausHash(); };
+  renderer.compileAsync(szene, kamera).then(los, los); setTimeout(los, 6000);
+};
 // Direktlink wie /#year-one: der Roboter läuft gleich zu diesem Automaten
 function ausHash() { const i = SPIELE.findIndex(s => '#' + s.id === location.hash); if (i >= 0) { wach(); gehZu(i); } }
 addEventListener('hashchange', ausHash);
 requestAnimationFrame(lauf);
-globalThis.HALLE = { schritt, waehle, szene, kamera, gehZu, figur, automaten, bild: () => renderer.render(szene, kamera), info: renderer.info, anhalten: () => { halt = true; }, tasten, ruhe: s => { ruhe = s; } };
+globalThis.HALLE = { lage: () => ({ handy, spar, fein, schaerfe, spiegel: spiegel.visible, schatten: renderer.shadowMap.enabled }), schritt, waehle, szene, kamera, gehZu, figur, automaten, bild: () => renderer.render(szene, kamera), info: renderer.info, anhalten: () => { halt = true; }, tasten, ruhe: s => { ruhe = s; } };

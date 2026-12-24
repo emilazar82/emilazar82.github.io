@@ -1,5 +1,5 @@
 // Eigene Roboterfiguren: glatte Formen, Klarlack, Leuchtgesicht, bewegt per Code
-import * as THREE from 'three';
+import * as THREE from './lib/three.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), PI = Math.PI;
 export const FIGUREN = [{ id: 'arcade', name: 'Joy' }, { id: 'pilot', name: 'Nova' }, { id: 'schweber', name: 'Bubble' }];
 
@@ -38,9 +38,12 @@ class Schlauch { // biegsame Gliedmaße mit Rippen
     p.needsUpdate = no.needsUpdate = true;
   }
 }
-export function baueFigur(art, env) {
+export function baueFigur(art, env, einfach = false) {
   const wurzel = new THREE.Group(), rumpf = new THREE.Group(), kopf = new THREE.Group(); wurzel.add(rumpf); rumpf.add(kopf);
-  const P = (o, e = 1) => new THREE.MeshPhysicalMaterial({ envMap: env, envMapIntensity: e, ...o });
+  const P = (o, e = 1) => { // am Handy ein leichteres Material mit ähnlichem Glanz
+    const m = { envMap: env, envMapIntensity: e, ...o }; if (!einfach) return new THREE.MeshPhysicalMaterial(m);
+    if (m.clearcoat) m.roughness *= .75; delete m.clearcoat; delete m.clearcoatRoughness; return new THREE.MeshStandardMaterial(m);
+  };
   const lack = P({ color: '#ffc53a', roughness: .32, clearcoat: 1, clearcoatRoughness: .06 }), weiss = P({ color: '#eef1f4', roughness: .3, clearcoat: 1, clearcoatRoughness: .08 }, .85), gummi = P({ color: '#1b2027', roughness: .55 }, .8), chrom = P({ color: '#c9d2da', metalness: 1, roughness: .16 }), rot = P({ color: '#f0281e', roughness: .2, clearcoat: 1, clearcoatRoughness: .03 }), licht = new THREE.MeshBasicMaterial({ color: '#ffc53a', toneMapped: false });
   const setze = (g, m, eltern, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.rotation.set(rx, ry, rz); o.castShadow = true; eltern.add(o); return o; };
   const ring = (r, d, m, e, x, y, z, rx = PI / 2, ry = 0) => setze(new THREE.TorusGeometry(r, d, 14, 72), m, e, x, y, z, rx, ry);
