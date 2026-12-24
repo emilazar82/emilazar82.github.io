@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://emilazar82.github.io/sitemap.xml

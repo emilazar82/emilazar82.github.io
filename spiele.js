@@ -1,0 +1,103 @@
+// Alle Spiele der Halle: neues Spiel hier eintragen, Reihenfolge = Reihenfolge in titel.webp
+export default [
+ {
+  "id": "trainerbank",
+  "t": "Trainerbank",
+  "art": "Retro-Fußballmanager",
+  "satz": "Führ einen kleinen Verein bis an die Spitze.",
+  "ton": "#0a1d3f",
+  "akz": "#ffd84d",
+  "at": "#1b1500",
+  "url": "https://trainerbank.eu/"
+ },
+ {
+  "id": "akte-meridian",
+  "t": "Akte Meridian",
+  "art": "Detektiv-Reisespiel",
+  "satz": "Jag einen Verbrecherring durch 14 Städte.",
+  "ton": "#101634",
+  "akz": "#f3c46b",
+  "at": "#241700",
+  "url": "https://emilazar82.github.io/akte-meridian/"
+ },
+ {
+  "id": "taxi-imperium",
+  "t": "Taxi Imperium",
+  "art": "3D-Taxispiel",
+  "satz": "Bring launische Fahrgäste quer durch die Stadt.",
+  "ton": "#33203a",
+  "akz": "#ffc916",
+  "at": "#1f1700",
+  "url": "https://emilazar82.github.io/taxi-imperium/"
+ },
+ {
+  "id": "myhood",
+  "t": "myhood",
+  "art": "Open World",
+  "satz": "Idar-Oberstein als offene Spielwelt.",
+  "ton": "#0c2f52",
+  "akz": "#ffb52b",
+  "at": "#231300",
+  "url": "https://emilazar82.github.io/myhood/"
+ },
+ {
+  "id": "tehran-1405",
+  "t": "Tehran 1405",
+  "art": "Open World",
+  "satz": "Verdien Millionen Tuman in Teheran.",
+  "ton": "#2a1450",
+  "akz": "#35e0cc",
+  "at": "#00231f",
+  "url": "https://emilazar82.github.io/tehran-1405/"
+ },
+ {
+  "id": "motorrad-pruegelrennen",
+  "t": "Motorrad-Prügelrennen",
+  "art": "Rennspiel",
+  "satz": "Zwei Runden, sieben Gegner, keine Regeln.",
+  "ton": "#4a0a10",
+  "akz": "#ffe14a",
+  "at": "#241d00",
+  "url": "https://emilazar82.github.io/motorrad-pruegelrennen/"
+ },
+ {
+  "id": "freie-stadt",
+  "t": "Freie Stadt",
+  "art": "Open World",
+  "satz": "Absteigen, umsteigen, abhauen.",
+  "ton": "#24104a",
+  "akz": "#4fdcff",
+  "at": "#00202b",
+  "url": "https://emilazar82.github.io/freie-stadt/"
+ },
+ {
+  "id": "bibi-und-das-1x1",
+  "t": "Bibi und das 1×1",
+  "art": "Lern-Jump-and-Run",
+  "satz": "Ein Superbiber übt das Einmaleins.",
+  "ton": "#0d3f7a",
+  "akz": "#ffd31a",
+  "at": "#211a00",
+  "url": "https://emilazar82.github.io/bibi-und-das-1x1/"
+ },
+ {
+  "id": "year-one",
+  "t": "Year One",
+  "art": "Jump-and-Run",
+  "satz": "Mit Keule und Säbelzahntiger zu Michi.",
+  "ton": "#2c1080",
+  "akz": "#ffb21c",
+  "at": "#231500",
+  "url": "https://emilazar82.github.io/year-one/"
+ },
+ {
+  "id": "food-truck-rush",
+  "t": "Food Truck Rush",
+  "art": "Fahrspiel",
+  "satz": "Mit dem Food Truck durch den Verkehr.",
+  "ton": "#4a1420",
+  "akz": "#ffc53a",
+  "at": "#241800",
+  "url": "https://emilazar82.github.io/food-truck-rush/"
+ }
+];

@@ -1,6 +1,9 @@
-# Emils Spieleregal
+# Emils Spielhalle
 
-Startseite für alle Browserspiele von Emil Azar: https://emilazar82.github.io
+https://emilazar82.github.io
 
-- `index.html`: die ganze Seite
-- `cover/`: Spielecover, `szene/`: Hintergründe der Bühne, `font/`: Schrift (Rethink Sans, OFL)
+- `index.html`, `halle.js`: begehbare 3D-Spielhalle (Startseite)
+- `spiele.js`: Liste der Automaten; `titel.webp`: Leuchtschilder in derselben Reihenfolge; `schirm/`, `seite/`: Bilder je Automat
+- `regal/`: Übersicht mit allen Covern; `cover/`, `szene/`: ihre Bilder
+
+Three.js (MIT, `lib/`), Roboter: RobotExpressive von Tomás Laulhé, Anpassungen von Don McCurdy (CC0), Schrift: Rethink Sans (OFL)
