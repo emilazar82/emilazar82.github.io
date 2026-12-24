@@ -6,7 +6,9 @@ import SPIELE from './spiele.js';
 
 const $ = i => document.getElementById(i);
 let halt = false;
-const handy = matchMedia('(pointer:coarse)').matches || (navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) < 900);
+const handy = matchMedia('(pointer:coarse)').matches || (navigator.maxTouchPoints > 0 && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent));
+// Diese zwei Spiele zeigen ihre Handy-Tasten mit #touch auf jedem Gerät sicher an
+if (handy) for (const s of SPIELE) if (/freie-stadt|motorrad-pruegelrennen/.test(s.id)) s.url += '#touch';
 // Sparbetrieb für schwächere Handys und nach einem Absturz der Grafik
 let spar = handy && ((navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4);
 try { if (sessionStorage.getItem('halle-spar')) spar = true; } catch (_) {}
