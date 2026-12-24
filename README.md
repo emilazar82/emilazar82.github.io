@@ -6,4 +6,6 @@ https://emilazar82.github.io
 - `spiele.js`: Liste der Automaten; `titel.webp`: Leuchtschilder in derselben Reihenfolge; `schirm/`, `seite/`: Bilder je Automat
 - `regal/`: Übersicht mit allen Covern; `cover/`, `szene/`: ihre Bilder
 
-Three.js (MIT, `lib/`), Roboter: RobotExpressive von Tomás Laulhé, Anpassungen von Don McCurdy (CC0), Schrift: Rethink Sans (OFL)
+- `figur.js`: Roboter Joy, eigenes Modell samt Bewegungen
+
+Three.js (MIT, `lib/`), Schrift: Rethink Sans (OFL)

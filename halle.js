@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { GLTFLoader } from './lib/GLTFLoader.js';
+import { baueFigur, studio } from './figur.js';
 import { Reflector } from './lib/Reflector.js';
 import { RoomEnvironment } from './lib/RoomEnvironment.js';
 import SPIELE from './spiele.js';
@@ -165,18 +165,11 @@ const punkte = new THREE.Mesh(new THREE.CircleGeometry(7.2, 48), new THREE.MeshB
 
 /* ---------- Figur ---------- */
 const figur = new THREE.Group(); figur.position.set(0, 0, 3.2); figur.rotation.y = Math.PI; szene.add(figur);
-let mixer, akt, aktion = {}, koerper, geste = 0;
+let robo, roboArt = '';
+const env = studio(renderer);
 const blob = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.3), new THREE.MeshBasicMaterial({ color: '#000', alphaMap: glanz, transparent: true, opacity: .55, depthWrite: false })); blob.rotation.x = -Math.PI / 2; blob.position.y = .02; figur.add(blob);
-new GLTFLoader(lader).load('modell/roboter.glb', g => {
-  const r = g.scene, h = new THREE.Box3().setFromObject(r).getSize(new THREE.Vector3()).y; r.scale.multiplyScalar(1.5 / h); figur.add(r);
-  r.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; if (o.material.name === 'Main') { koerper = o.material; koerper.color.set('#ffc53a'); koerper.roughness = .35; } if (o.material.name === 'Grey') { o.material.color.set('#e9edf0'); o.material.roughness = .4; } } });
-  mixer = new THREE.AnimationMixer(r); for (const c of g.animations) aktion[c.name] = mixer.clipAction(c);
-  for (const n of ['Wave', 'ThumbsUp', 'Jump', 'Yes']) { aktion[n].setLoop(THREE.LoopOnce); aktion[n].clampWhenFinished = true; }
-  mixer.addEventListener('finished', () => { geste = 0; });
-  spiele('Idle');
-});
-function spiele(n, dauer = .22) { const a = aktion[n]; if (!a || akt === a) return; a.reset().setEffectiveWeight(1).fadeIn(dauer).play(); if (akt) akt.fadeOut(dauer); akt = a; }
-function mach(n) { if (aktion[n]) { geste = 1; spiele(n, .15); } }
+function waehle(art) { if (art === roboArt) return; roboArt = art; if (robo) figur.remove(robo.gruppe); robo = baueFigur(art, env); figur.add(robo.gruppe); robo.farbe(nah >= 0 ? SPIELE[nah].akz : '#ffc53a'); robo.geste('Wave'); }
+const mach = n => robo.geste(n);
 
 /* ---------- Steuerung ---------- */
 const tasten = {}, stick = { x: 0, y: 0 }, RICHTUNG = { ArrowUp: 'v', KeyW: 'v', ArrowDown: 'z', KeyS: 'z', ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r' };
@@ -234,14 +227,9 @@ function schritt(dt) {
   // Nächster Automat
   let n = -1, best = 1.7; automaten.forEach((a, i) => { const d = Math.hypot(a.stand.x - p.x, a.stand.z - p.z); if (d < best) { best = d; n = i; } });
   if (n !== nah) tafel(n);
-  let dreh = null; if (v0 > .35) dreh = Math.atan2(tempo.x, tempo.z); else if (nah >= 0) { const g = automaten[nah].g.position; dreh = Math.atan2(g.x - p.x, g.z - p.z); }
-  if (dreh !== null) { let d = (dreh - figur.rotation.y) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; figur.rotation.y += d * glatt(12, dt); }
-  if (mixer) {
-    if (v0 > .3) { geste = 0; const rennt = v0 > 2.6; spiele(rennt ? 'Running' : 'Walking'); akt.timeScale = rennt ? v0 / 4.2 : Math.max(.6, v0 / 1.5); }
-    else if (!geste) spiele('Idle');
-    mixer.update(dt);
-  }
-  if (koerper) { kfarbe.set(nah >= 0 ? SPIELE[nah].akz : '#ffc53a'); koerper.color.lerp(kfarbe, glatt(4, dt)); }
+  let dreh = null, kurve = 0; if (v0 > .35) dreh = Math.atan2(tempo.x, tempo.z); else if (nah >= 0) { const g = automaten[nah].g.position; dreh = Math.atan2(g.x - p.x, g.z - p.z); }
+  if (dreh !== null) { let d = (dreh - figur.rotation.y) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; kurve = Math.max(-1, Math.min(1, d * 1.5)); figur.rotation.y += d * glatt(12, dt); }
+  robo.farbe(nah >= 0 ? SPIELE[nah].akz : '#ffc53a'); robo.schritt(dt, v0, kurve);
   automaten.forEach((a, i) => {
     a.an += ((i === nah ? 1 : 0) - a.an) * glatt(6, dt); a.schirm.uniforms.t.value = zeit; a.schirm.uniforms.an.value = a.an;
     a.titel.color.setScalar(.95 + a.an * .3); a.bs.opacity = .3 + a.an * .4; a.hs.opacity = .09 + a.an * .1;
@@ -256,6 +244,7 @@ function schritt(dt) {
   v.set(p.x + Math.sin(schwenk) * 1.6, dicht ? (hoch ? 1.05 : 1.2) : 1.35, p.z - Math.cos(schwenk) * 1.6); if (dicht) v.lerp(automaten[nah].g.position.clone().setY(hoch ? .85 : 1.2), .72);
   blick.lerp(v, glatt(4, dt)); kamera.position.copy(kpos); kamera.lookAt(blick);
 }
+waehle('arcade');
 function groesse() { const w = innerWidth, h = innerHeight; renderer.setPixelRatio(schaerfe); renderer.setSize(w, h, false); kamera.aspect = w / h; kamera.fov = w / h < .8 ? 58 : 46; kamera.updateProjectionMatrix(); }
 addEventListener('resize', groesse); groesse();
 let letzte = 0, bilder = 0, summe = 0, fertig = false, halt = false;
@@ -270,4 +259,4 @@ lader.onLoad = () => { if (fertig) return; schritt(0); for (let i = 0; i < 60; i
 function ausHash() { const i = SPIELE.findIndex(s => '#' + s.id === location.hash); if (i >= 0) { wach(); gehZu(i); } }
 addEventListener('hashchange', ausHash);
 requestAnimationFrame(lauf);
-globalThis.HALLE = { schritt, gehZu, figur, automaten, bild: () => renderer.render(szene, kamera), info: renderer.info, anhalten: () => { halt = true; }, tasten, ruhe: s => { ruhe = s; } };
+globalThis.HALLE = { schritt, waehle, szene, kamera, gehZu, figur, automaten, bild: () => renderer.render(szene, kamera), info: renderer.info, anhalten: () => { halt = true; }, tasten, ruhe: s => { ruhe = s; } };
