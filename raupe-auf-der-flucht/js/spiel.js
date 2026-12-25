@@ -10,7 +10,7 @@ import { Teilchen, Truemmer, Flecken, Bild, G } from './effekte.js';
 
 const $ = i => document.getElementById(i), q = new URLSearchParams(location.search), TEST = q.has('test'), klein = matchMedia('(pointer:coarse)').matches;
 const R = Math.random, zw = (a, b) => a + R() * (b - a), kl = (x, a, b) => Math.max(a, Math.min(b, x)), naeh = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
-const cv = $('bild'), renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: false, powerPreference: 'high-performance', alpha: false }); renderer.toneMapping = THREE.NoToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.info.autoReset = true;
+const cv = $('bild'); let renderer; try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: false, powerPreference: 'high-performance', alpha: false }); } catch (e) { $('ladetext').textContent = 'Dieser Browser zeigt keine 3D-Grafik. Bitte Safari, Chrome oder Samsung Internet in aktueller Fassung nehmen.'; throw e; } renderer.toneMapping = THREE.NoToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.info.autoReset = true;
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(74, 1, 0.5, 1400); scene.fog = new THREE.FogExp2(DUNST, 0.0021);
 U.uR.value = rauschTextur();
 const stand = (t, f) => { $('ladetext').textContent = t; if (f != null) $('ladebalken').style.width = (f * 100).toFixed(0) + '%'; }, luft = () => new Promise(r => setTimeout(r, 0));
