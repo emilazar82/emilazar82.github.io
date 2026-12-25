@@ -1,0 +1,40 @@
+{
+ "name": "Raupe auf der Flucht",
+ "short_name": "Raupe",
+ "description": "Räum mit der gepanzerten Planierraupe den Verkehr weg, durchbrich Straßensperren und häng die Polizei ab. Acht Etappen führen dich bis zur Grenze, bei Tag, am Abend und in der Nacht.",
+ "lang": "de",
+ "start_url": "./",
+ "scope": "./",
+ "id": "/raupe-auf-der-flucht/",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "any",
+ "background_color": "#4c555b",
+ "theme_color": "#22303a",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "symbol-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "symbol-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "symbol-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

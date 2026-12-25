@@ -99,5 +99,15 @@ export default [
   "akz": "#ffc53a",
   "at": "#241800",
   "url": "https://emilazar82.github.io/food-truck-rush/"
+ },
+ {
+  "id": "raupe-auf-der-flucht",
+  "t": "Raupe auf der Flucht",
+  "art": "Fahrspiel",
+  "satz": "Mit der Panzerraupe über die Autobahn, die Polizei im Nacken.",
+  "ton": "#22303a",
+  "akz": "#ff8a1f",
+  "at": "#241000",
+  "url": "https://emilazar82.github.io/raupe-auf-der-flucht/"
  }
 ];

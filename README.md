@@ -4,6 +4,7 @@ https://emilazar82.github.io
 
 - `index.html`, `halle.js`: begehbare 3D-Spielhalle (Startseite)
 - `spiele.js`: Liste der Automaten; `titel.webp`: Leuchtschilder in derselben Reihenfolge; `schirm/`, `seite/`: Bilder je Automat
+- `raupe-auf-der-flucht/`: das Spiel selbst (Quellen siehe `QUELLEN.md` dort)
 - `regal/`: Übersicht mit allen Covern; `cover/`, `szene/`: ihre Bilder
 
 - `figur.js`: Roboter Joy, eigenes Modell samt Bewegungen
