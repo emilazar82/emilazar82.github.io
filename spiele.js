@@ -129,5 +129,15 @@ export default [
   "akz": "#ff8a4a",
   "at": "#2a1000",
   "url": "https://emilazar82.github.io/tiefflug/"
+ },
+ {
+  "id": "mueckenalarm",
+  "t": "Mückenalarm",
+  "art": "3D-Geschicklichkeitsspiel",
+  "satz": "Stich die Camper und sei weg, bevor es klatscht.",
+  "ton": "#1f3f2a",
+  "akz": "#ff5a5f",
+  "at": "#2b0006",
+  "url": "https://emilazar82.github.io/mueckenalarm/"
  }
 ];
