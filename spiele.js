@@ -109,5 +109,15 @@ export default [
   "akz": "#ff8a1f",
   "at": "#241000",
   "url": "https://emilazar82.github.io/raupe-auf-der-flucht/"
+ },
+ {
+  "id": "dalias-erlebniswelt",
+  "t": "Dalias Erlebniswelt",
+  "art": "Rätsel-Jump-and-Run",
+  "satz": "Schwing am Seil übers Meer und hilf den Tieren.",
+  "ton": "#0a4f7d",
+  "akz": "#ffd23f",
+  "at": "#2a1700",
+  "url": "https://emilazar82.github.io/dalias-erlebniswelt/"
  }
 ];

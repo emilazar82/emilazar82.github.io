@@ -1,0 +1,40 @@
+{
+ "name": "Dalias Erlebniswelt",
+ "short_name": "Dalia",
+ "description": "Entdeckerin Dalia schwingt an Seilen übers Meer, springt über Fässer und landet auf den Inseln der Tiere. Wer ihre Rätsel löst, gibt ihnen ihre Farben zurück.",
+ "lang": "de",
+ "start_url": "./",
+ "scope": "./",
+ "id": "/dalias-erlebniswelt/",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "any",
+ "background_color": "#1fb5d6",
+ "theme_color": "#1fb5d6",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "symbol-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "symbol-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "symbol-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
