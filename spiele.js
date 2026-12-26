@@ -119,5 +119,15 @@ export default [
   "akz": "#ffd23f",
   "at": "#2a1700",
   "url": "https://emilazar82.github.io/dalias-erlebniswelt/"
+ },
+ {
+  "id": "tiefflug",
+  "t": "Tiefflug",
+  "art": "3D-Flugspiel",
+  "satz": "Mit dem Düsenjet durchs Gebirge, immer knapp am Fels.",
+  "ton": "#26335c",
+  "akz": "#ff8a4a",
+  "at": "#2a1000",
+  "url": "https://emilazar82.github.io/tiefflug/"
  }
 ];

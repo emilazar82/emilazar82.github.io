@@ -6,6 +6,7 @@ https://emilazar82.github.io
 - `spiele.js`: Liste der Automaten; `titel.webp`: Leuchtschilder in derselben Reihenfolge; `schirm/`, `seite/`: Bilder je Automat
 - `raupe-auf-der-flucht/`: das Spiel selbst (Quellen siehe `QUELLEN.md` dort)
 - `dalias-erlebniswelt/`: das Spiel selbst; Grafik, Stimmen, Musik und Geräusche aus ElevenLabs, Schrift Baloo 2 (OFL)
+- `tiefflug/`: das Spiel selbst, eine HTML-Datei; Gelände, Texturen und Töne entstehen im Code, Three.js (MIT), Schrift Saira Condensed (OFL)
 - `regal/`: Übersicht mit allen Covern; `cover/`, `szene/`: ihre Bilder
 
 - `figur.js`: Roboter Joy, eigenes Modell samt Bewegungen
