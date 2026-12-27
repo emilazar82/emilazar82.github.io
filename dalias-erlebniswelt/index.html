@@ -317,6 +317,7 @@ const ropeEnd=r=>[r.x+Math.sin(r.th)*LEN,ANC+Math.cos(r.th)*LEN];
 function flight(r){const[hx,hy]=ropeEnd(r),vx=r.om*LEN*Math.cos(r.th),vy=-r.om*LEN*Math.sin(r.th)-330,d=vy*vy+2*G2*(DECK-hy-118);return[hx+vx*(-vy+Math.sqrt(Math.max(0,d)))/G2,vx]}
 function good(){if(G.st!=='hang')return false;const r=R[G.r],[x,vx]=flight(r);return vx>150&&x>r.x+260&&P.some(p=>x>p.x-p.w/2-10&&x<p.x+p.w/2+30)}
 function puff(x,y,c,n){for(let i=0;i<n;i++)parts.push({x,y,vx:(Math.random()-.5)*340,vy:-Math.random()*380-40,r:3+Math.random()*6,c,l:1})}
+let komb=0,kt=-9;function klang(){komb=K-kt<1.3?komb+1:0;kt=K;X3.snd('star',[1,1.122,1.26,1.498,1.682,2,2.245][Math.min(6,komb)])}
 function hurt(kx){
  if(G.inv>0)return;G.hp--;hud();G.inv=1.8;snd('au');
  if(G.hp<=0)return lose();
@@ -380,7 +381,7 @@ function step(dt){
   for(const c of C)if(!c.s&&Math.abs(c.x-G.x)<52&&G.y>DECK-52&&G.y<=DECK+6){if(G.on<0&&G.vy>60&&G.y<DECK-6){c.s=.01;G.vy=inp.j?-760:-520;G.jmp=0;got++;hud();snd('squash');puff(c.x,DECK-30,'#ffd23f',8)}else hurt(Math.sign(G.x-c.x)||-1)}
   for(const j of J)if(j.y<20&&Math.abs(j.x-G.x)<48&&j.y-15>G.y-125&&j.y-75<G.y)hurt(Math.sign(G.x-j.x)||-1);
   const cy=G.st==='hang'?G.y-10:G.y-65;
-  for(const s of ST)if(s.on&&Math.hypot(s.x-G.x,s.y-cy)<66){if(s.heart&&G.hp>=3)continue;s.on=0;if(s.heart)G.hp++;else got++;hud();snd(s.heart?'win':'star');puff(s.x,s.y,s.heart?'#ff5d5d':'#ffd23f',6)}
+  for(const s of ST)if(s.on&&Math.hypot(s.x-G.x,s.y-cy)<66){if(s.heart&&G.hp>=3)continue;s.on=0;if(s.heart)G.hp++;else got++;hud();s.heart?snd('win'):klang();puff(s.x,s.y,s.heart?'#ff5d5d':'#ffd23f',6)}
  }
  for(const k in A){const a=A[k];if(a.go)a.fill=Math.min(1,a.fill+dt*.8);a.tt=Math.max(0,a.tt-dt)}
  const talkng=G.st==='talk'||G.st==='cheer';
@@ -577,7 +578,7 @@ document.addEventListener('pointerdown',wake,true);document.addEventListener('cl
 /* ---------- Ablauf ---------- */
 function show(s){scr=s;runId++;in3=in3&&s==='play';if(D3&&s!=='w3')D3.stopp(s==='play');cv.hidden=s==='w3'||in3;for(const i of['start','map','talk','win','hint','toast','stk','urk'])$(i).hidden=i!==s;$('back').hidden=s==='start';$('stars').hidden=$('hp').hidden=$('pad').hidden=s!=='play';if(s==='w3'){$('stars').hidden=false;$('hp').hidden=lv>6}hush();if(s==='map')nodes();if(s==='start')sav=false;music()}
 let D3=null,in3=0,no3=0;
-$('go').onclick=()=>{show('map');import('./welt3d.js?v=2').catch(()=>{});lade(2).then(()=>lade(3)).then(()=>lade(4))};
+$('go').onclick=()=>{show('map');import('./welt3d.js?v=3').catch(()=>{});lade(2).then(()=>lade(3)).then(()=>lade(4))};
 $('nodes').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(!offen(i)){const v=won.findIndex(x=>!x);snd('no');return toast(`Noch verschlossen! Schaff zuerst Level ${v+1}: ${v===9?'':LV[v][0]}.`)}if(!no3)return start3(i);if(i>1)toast(`${LV[i][0]} wird geladen …`);if(i>1){for(const k of[2,3,4])if(k!==i)for(const n of['tiere'+k,MUS[k]]){delete buf[n];ton[n]=0}ton('tiere'+i);ton(MUS[i])}lade(i).then(()=>{if(scr!=='map')return;$('toast').hidden=true;lv=i;reset();show('play')})};
 $('back').onclick=()=>show(scr==='play'||scr==='w3'?'map':'start');$('wb').onclick=weiter;
 $('again').onclick=()=>line($('qt').textContent);
@@ -591,11 +592,11 @@ const X3={inp,name:n=>ART[n],stern(n){got+=n;hud();snd('star')},hp:()=>G.hp,weh(
  frage(t,b,f){hush();$('talk').hidden=false;$('qt').textContent=t;$('ans').className='';voice(t,.55,.9);btns(b.map(x=>[x]),i=>{snd('grab');hush();$('talk').hidden=true;f(i)})},
  fertig(t){geschafft();$('wt').textContent=`${t} Du hast ${got} Sterne gesammelt.`;$('win').hidden=false;$('hint').hidden=$('toast').hidden=true;hush();voice(t)},
  urkunde(){geschafft();const n=stz.reduce((a,b)=>a+b,0);$('ut').innerHTML=`<b>Dalia</b> hat allen 14 Tieren ihre Farben zurückgegeben, den Wolkendrachen Grauli zum Regenbogendrachen gemacht und die ganze Welt wieder bunt gemalt.<br><br><b>${n} Sterne</b> in 10 Welten`;$('urk').hidden=false;snd('win')}};
-const S3={get G(){return G},get P(){return P},get R(){return R},get J(){return J},get C(){return C},get M(){return M},get V(){return V},get X(){return X},get ST(){return ST},get A(){return A},get K(){return K},get T(){return T},get Q(){return Q},get cam(){return cam},get speaking(){return speaking},TIERE,AX,AK,view,good,zoo,zx,th,press,unpress,nimm(){const p=parts;parts=[];return p},takt(dt){for(let r=dt;r>0;r-=.0167)step(Math.min(r,.0167))}};
+const S3={get G(){return G},get P(){return P},get R(){return R},get J(){return J},get C(){return C},get M(){return M},get V(){return V},get X(){return X},get ST(){return ST},get A(){return A},get K(){return K},get T(){return T},get Q(){return Q},get cam(){return cam},get speaking(){return speaking},TIERE,AX,AK,view,good,zoo,zx,th,press,unpress,nimm(){const p=parts;parts=[];return p},inselBild(p){const r=p.w/2;if(lv>1){const[nm,lk,ay,k]=TH[lv].i;return{c:sisle(p.w,nm,lk),x:p.x-r,y:DECK-ay*k,w:p.w,h:I[nm].height*k}}if(sav)return{c:sisle(p.w),x:p.x-r,y:DECK-52*SK,w:p.w,h:I.sisle.height*SK};return{c:isleImg(r),x:p.x-r,y:DECK-77*IK,w:2*r,h:I.isle.height*IK}},takt(dt){for(let r=dt;r>0;r-=.0167)step(Math.min(r,.0167))}};
 function start3(i){const b=$('bl3');b.className='';b.textContent=i===9?'Dalia folgt der Spur …':`${LV[i][0]} wird aufgebaut …`;b.hidden=false;b.offsetWidth;b.style.opacity=1;
  const zu=()=>{b.style.opacity=0;setTimeout(()=>{if(b.style.opacity==='0')b.hidden=true},550)};
  setTimeout(async()=>{try{for(const k of[2,3,4])if(k!==i)for(const n of['tiere'+k,MUS[k]])if(buf[n]&&n!==MUS[i]){delete buf[n];ton[n]=0}if(i>1&&i<5){ton('tiere'+i);ton(MUS[i])}
-  D3=D3||await import('./welt3d.js?v=2');lv=i;fest3=false;if(i<5){reset(i);in3=1;show('play');in3=1;await D3.start(i,S3);zu();return}got=0;G.hp=3;hud();if(i===9)ton('savanne');show('w3');await D3.start(i,X3);zu()}
+  D3=D3||await import('./welt3d.js?v=3');lv=i;fest3=false;if(i<5){await lade(i);reset(i);in3=1;show('play');in3=1;await D3.start(i,S3);zu();return}got=0;G.hp=3;hud();if(i===9)ton('savanne');show('w3');await D3.start(i,X3);zu()}
   catch(e){console.error(e);zu();in3=0;if(i<5){no3=1;try{D3?.stopp()}catch(_){}D3=null;await lade(i);lv=i;reset(i);return show('play')}show('map');toast('Diese Welt konnte nicht geladen werden. Bitte versuch es noch einmal.')}},560)}
 $('uf').onclick=()=>$('urk').hidden=true;$('uk').onclick=()=>{seite=1;show('map')};
 /* Steuerung: linker Daumen laufen (auch zwischen den Pfeilen rutschen), rechter Daumen springen */
