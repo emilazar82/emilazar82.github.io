@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <title>Dalias Erlebniswelt: kostenloses Kinderspiel im Browser</title>
-<meta name="description" content="Kostenloses Browserspiel für Kinder: Schwing mit Dalia an Seilen übers Meer, spring von Insel zu Insel und löse Rätsel von 14 Tieren, vom Dschungel über Eismeer und Bauernhof bis in die Tiefsee.">
+<meta name="description" content="Kostenloses Browserspiel für Kinder: 10 Welten mit Entdeckerin Dalia: an Seilen übers Meer schwingen, Tierrätsel lösen, Ballon fahren, rodeln, im Laternenwald suchen und einem Drachen helfen.">
 <link rel="canonical" href="https://emilazar82.github.io/dalias-erlebniswelt/"><link rel="manifest" href="app.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="symbol-192.png"><link rel="apple-touch-icon" href="symbol-180.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Dalia">
-<meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:title" content="Dalias Erlebniswelt: Seile, Inseln, Tierrätsel"><meta property="og:description" content="Entdeckerin Dalia schwingt an Seilen übers Meer, springt über Fässer und landet auf den Inseln der Tiere. Wer ihre Rätsel löst, gibt ihnen ihre Farben zurück."><meta property="og:url" content="https://emilazar82.github.io/dalias-erlebniswelt/"><meta property="og:image" content="https://emilazar82.github.io/dalias-erlebniswelt/vorschau.jpg"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Dalias Erlebniswelt", "url": "https://emilazar82.github.io/dalias-erlebniswelt/", "image": "https://emilazar82.github.io/dalias-erlebniswelt/vorschau.jpg", "description": "Entdeckerin Dalia schwingt an Seilen übers Meer, springt über Fässer und landet auf den Inseln der Tiere. Wer ihre Rätsel löst, gibt ihnen ihre Farben zurück.", "genre": "Rätsel-Jump-and-Run", "gamePlatform": "Webbrowser", "applicationCategory": "Game", "operatingSystem": "Alle", "inLanguage": "de", "author": {"@type": "Person", "name": "Emil Azar"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
-<meta name="claude:search" content="Kinderspiel mit gezeichneter Trickfilm-Grafik: Das Mädchen Dalia läuft, springt und schwingt an Seilen über das Meer, weicht Krabben und Quallen aus und löst Tierrätsel, bei denen Tiger, Elefant, Löwe, Giraffe und Flamingo ihre Farben zurückbekommen. Mit Level-Karte, Sternen und vorgelesenen Fragen.">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:title" content="Dalias Erlebniswelt: 10 Welten voller Tierrätsel"><meta property="og:description" content="Entdeckerin Dalia schwingt an Seilen übers Meer, springt über Fässer und landet auf den Inseln der Tiere. Wer ihre Rätsel löst, gibt ihnen ihre Farben zurück. Danach warten fünf 3D-Welten mit Ballon, Schlitten, Laterne, Kristallen und einem großen Finale."><meta property="og:url" content="https://emilazar82.github.io/dalias-erlebniswelt/"><meta property="og:image" content="https://emilazar82.github.io/dalias-erlebniswelt/vorschau.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Dalias Erlebniswelt", "url": "https://emilazar82.github.io/dalias-erlebniswelt/", "image": "https://emilazar82.github.io/dalias-erlebniswelt/vorschau.jpg", "description": "Entdeckerin Dalia schwingt an Seilen übers Meer, springt über Fässer und landet auf den Inseln der Tiere. Wer ihre Rätsel löst, gibt ihnen ihre Farben zurück. Danach warten fünf 3D-Welten mit Ballon, Schlitten, Laterne, Kristallen und einem großen Finale.", "genre": "Rätsel-Jump-and-Run", "gamePlatform": "Webbrowser", "applicationCategory": "Game", "operatingSystem": "Alle", "inLanguage": "de", "author": {"@type": "Person", "name": "Emil Azar"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+<meta name="claude:search" content="Kinderspiel mit gezeichneter Trickfilm-Grafik: Das Mädchen Dalia läuft, springt und schwingt an Seilen über das Meer, weicht Krabben und Quallen aus und löst Tierrätsel, bei denen Tiger, Elefant, Löwe, Giraffe und Flamingo ihre Farben zurückbekommen. Mit Level-Karte, Sternen, vorgelesenen Fragen und fünf 3D-Welten: Ballonfahrt, Rodelberg, Laternenwald, Kristallhöhle und großes Finale mit Drachen.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#1fb5d6">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <style>
 @font-face{font-family:"Baloo 2";src:url(font/baloo-2-600.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Baloo 2";src:url(font/baloo-2-800.woff2) format("woff2");font-weight:800;font-display:swap}
@@ -51,7 +52,7 @@ h1{font-weight:800;font-size:clamp(44px,13vw,84px);line-height:.86;color:var(--s
 @keyframes p{from{transform:scale(.85);opacity:1}to{transform:scale(1.25);opacity:0}}
 #toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--foam);border:3px solid var(--ink);border-radius:18px;padding:12px 18px;text-align:center;max-width:290px;width:max-content}
 </style>
-<div id="map" class="layer" hidden><h2>Wohin reist Dalia?</h2><div id="nodes"></div></div>
+<div id="map" class="layer" hidden><h2>Wohin reist Dalia?</h2><div id="nodes"></div><button id="mp"></button></div>
 
 <style>
 #hud{pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;height:max-content;bottom:auto}
@@ -94,6 +95,24 @@ h1{font-weight:800;font-size:clamp(44px,13vw,84px);line-height:.86;color:var(--s
  <div id="q"><p id="qt" aria-live="polite"></p><button id="again" aria-label="Vorlesen"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9c1.500 2 1.500 4 0 6"/></svg></button></div>
  <div id="ans"></div></div></div>
 <div id="win" class="layer" hidden><div><h2>Geschafft!</h2><p id="wt"></p><button class="big" id="wb">Zur Karte</button></div></div>
+<style>
+#stk{position:fixed;left:calc(env(safe-area-inset-left) + 22px);bottom:calc(env(safe-area-inset-bottom) + 26px);width:128px;height:128px;border-radius:50%;background:rgba(255,250,240,.4);border:4px solid var(--ink);opacity:.75;pointer-events:none}
+#stk.an{bottom:auto;opacity:.95}#stk i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:var(--sun);border:4px solid var(--ink)}
+#bl3{position:fixed;inset:0;background:#120c1e;color:#fff;display:grid;place-items:center;text-align:center;font-weight:800;font-size:clamp(28px,7vw,46px);line-height:1.15;padding:24px;opacity:0;transition:opacity .5s;z-index:9}
+#bl3.gr{font-size:clamp(54px,14vw,150px);color:var(--sun)}#bl3.weg{background:#fff;color:#ff5d5d}
+.big[hidden]{display:none}
+#mp{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 12px);padding:8px 20px;font-weight:800;font-size:18px;box-shadow:0 4px 0 var(--ink);white-space:nowrap}
+.node.zu{background:#b9c4cd;color:#6b6476}.node.zu svg{width:28px;height:28px;display:block;margin:auto;fill:#5d5568}
+.node.ok{background:#8be28b}
+#urk{display:grid;place-items:center;background:rgba(30,16,50,.5)}
+#urk>div{background:var(--foam);border:4px solid var(--ink);border-radius:26px;width:min(440px,100%);max-height:100%;overflow:auto;text-align:center;box-shadow:0 7px 0 var(--ink)}
+#urk .rb{height:16px;background:linear-gradient(90deg,#ff4a4a,#ff962e,#ffd23f,#3cc95a,#2f9df0,#5a5cf0,#b45cf0)}
+#urk img{height:min(26vh,170px);margin:12px 0 0}#urk h2{font-weight:800;font-size:clamp(28px,8vw,38px);line-height:1}#urk p{padding:6px 22px;font-size:18px}#urk .z{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:8px 14px 18px}#urk .z button{padding:10px 18px;font-weight:800}
+@media(max-height:500px){#stk{width:110px;height:110px}#urk img{float:left;height:42vh;margin:10px 0 0 16px}#urk>div{width:min(620px,100%)}#urk p{font-size:16px;padding:2px 16px}#mp{font-size:16px;padding:5px 16px}}
+</style>
+<div id="stk" hidden><i></i></div>
+<div id="urk" class="layer" hidden><div><div class="rb"></div><img src="img/cheer.webp" alt="Dalia jubelt"><h2>Große Weltenentdeckerin</h2><p id="ut"></p><div class="z"><button class="big" id="uf">Weiter feiern</button><button id="uk">Zur Karte</button></div></div></div>
+<div id="bl3" hidden></div>
 <div id="toast" hidden></div>
 
 <script>
@@ -224,7 +243,7 @@ const TH=[
  {sky:['#3f63b8','#8db6ec','#ffdfe9'],h:['#dff0fb','#bcdcf2'],cl:['#c9dcf5','#f4f9ff'],sea:['#3d9fd6','#2a83c4','#2170b3dd','#1a5a9ae6','#1f63a6e6','#0f3568'],i:['eisinsel',420,30,.82],b:['block',123,26,.42],f:['scholle',164,26,.54],p:['duenn',162,16,.46],leg:'#a9dcf5',c:['schnee',.33,.34,161,154],j:['fisch',84,115,.5],m:['tramp',155,235,.37]},
  {sky:['#4cbff5','#b4eafb','#fff8d6'],h:['#a5dc6a','#83c94f'],i:['wiese',420,52,.82],b:['heu',133,14,.4],f:['raft',146,22,.62],p:['plank',151,16,.5],leg:'#8a5a30',c:['kuerb',.3,.31,150,188],j:['frosch',118,150,.42],m:['blume',165,230,.38]},
  {sky:['#36c3e6','#1a86c6','#0f4f95'],h:['#1f7fb8','#1a6ea8'],sea:['#12599c','#0f4c8a','#0c3f77dd','#092f5fe6','#0a3566f0','#041a3a'],i:['riff',420,50,.82],b:['muschel',165,16,.35],f:['manta',170,46,.6],p:['platte',162,14,.47],leg:'#e0651c',c:['crab',.42,.4,145,94],j:['jelly',112,150,.42],m:['qualle',166,225,.39]}];
-const th=k=>TH[lv][k]||TH[0][k];
+const th=k=>(TH[lv]||TH[0])[k]||TH[0][k];
 
 /* ---------- Level bauen ---------- */
 const DECK=-45,ANC=-430,LEN=260,RUN=335;let G2=1900,JV=-820;
@@ -291,7 +310,7 @@ function reset(n=lv){
 }
 function hud(){$('sn').textContent=got;$('hp').innerHTML=[0,1,2].map(i=>`<i class="${i<G.hp?'':'x'}"></i>`).join('')}
 const inp={l:0,r:0,j:0};
-const press=()=>{if(scr==='play'){G.buf=.13;inp.j=1}},unpress=()=>{inp.j=0};
+const press=()=>{if(scr==='play'||scr==='w3'){G.buf=.13;inp.j=1}},unpress=()=>{inp.j=0};
 
 /* ---------- Ablauf je Bild ---------- */
 const ropeEnd=r=>[r.x+Math.sin(r.th)*LEN,ANC+Math.cos(r.th)*LEN];
@@ -490,14 +509,15 @@ function world(dt){
 }
 
 /* ---------- Karte ---------- */
-const LV=[['Dschungelmeer',''],['Savanne','#e09a20'],['Eismeer',''],['Bauernhof',''],['Tiefsee','']];
-let won=[0,0,0,0,0];
-const pos=i=>H>W?[W*[.3,.7,.32,.7,.42][i],H*(.86-i*.165)]:[W*(.13+i*.185),H*[.68,.42,.7,.42,.66][i]];
+const LV=[['Dschungelmeer',''],['Savanne','#e09a20'],['Eismeer',''],['Bauernhof',''],['Tiefsee',''],['Wolkenreise',''],['Rodelberg',''],['Laternenwald',''],['Kristallhöhle',''],['???','']];
+let won=Array(10).fill(0),stz=Array(10).fill(0),seite=0;const offen=i=>won[i]||won.slice(0,i).every(Boolean);
+const pos=j=>{const i=j%5;return H>W?[W*[.3,.7,.32,.7,.42][i],H*(.80-i*.155)]:[W*(.13+i*.185),H*[.62,.4,.64,.4,.6][i]]};
 function mapDraw(){
- g.fillStyle=lg(g,0,H,'#22bfe0','#0e86bd');g.fillRect(0,0,W,H);
- g.strokeStyle='#ffffff40';g.lineWidth=4;g.lineCap='round';for(let i=0;i<46;i++){const x=wrap(i*137+T*8,W+80)-40,y=wrap(i*89,H);g.beginPath();g.arc(x-9,y,9,Math.PI*1.150,Math.PI*1.900);g.arc(x+9,y,9,Math.PI*1.150,Math.PI*1.900);g.stroke()}
+ const s2=seite*5;g.fillStyle=seite?lg(g,0,H,'#3b2f8f','#a45bb8','#ff9d7a'):lg(g,0,H,'#22bfe0','#0e86bd');g.fillRect(0,0,W,H);
+ if(seite){g.fillStyle='#fff';for(let i=0;i<60;i++){g.globalAlpha=.3+.4*Math.abs(Math.sin(T*1.3+i));g.beginPath();g.arc(wrap(i*137,W),wrap(i*61,H*.7),1.2+i%3*.6,0,TAU);g.fill()}g.globalAlpha=.9;if(won[9])bogen();for(let i=0;i<9;i++)cloud(wrap(i*170+T*9,W+300)-150,H*(.14+.1*((i*3)%8)),.55+(i%3)*.2);g.globalAlpha=1}
+ g.strokeStyle='#ffffff40';g.lineWidth=4;g.lineCap='round';if(!seite)for(let i=0;i<46;i++){const x=wrap(i*137+T*8,W+80)-40,y=wrap(i*89,H);g.beginPath();g.arc(x-9,y,9,Math.PI*1.150,Math.PI*1.900);g.arc(x+9,y,9,Math.PI*1.150,Math.PI*1.900);g.stroke()}
  g.setLineDash([2,18]);g.lineWidth=8;g.strokeStyle='#fff';g.beginPath();for(let i=0;i<5;i++){const[x,y]=pos(i);if(!i)g.moveTo(x,y);else{const[a,b]=pos(i-1);H>W?g.bezierCurveTo(a,(b+y)/2,x,(b+y)/2,x,y):g.bezierCurveTo((a+x)/2,b,(a+x)/2,y,x,y)}}g.stroke();g.setLineDash([]);
- LV.forEach(([,c],i)=>{const[x,y]=pos(i);g.save();g.translate(x,y+14+Math.sin(T*1.500+i)*2);const s=H<500?.72:.95;g.scale(s,s);
+ if(seite)insel2();else LV.slice(0,5).forEach(([,c],i)=>{const[x,y]=pos(i);g.save();if(!offen(i))g.globalAlpha=.45;g.translate(x,y+14+Math.sin(T*1.500+i)*2);const s=H<500?.72:.95;g.scale(s,s);
   el(g,0,34,100,24,'#ffffff55',0);
   if(i===0)spr(g,I.palm,150,392,.26,-52,-2);if(i===2)spr(g,I.tanne,141,390,.24,-62,4);if(i===3)spr(g,I.scheune,199,352,.3,-60,4);if(i===4)spr(g,I.koralle,158,312,.27,-62,4);
   i?g.drawImage(sisle(215,...[0,['sisle'],['eisinsel',110],['wiese',110],['riff',110]][i]),-108,-20,216,I[[0,'sisle','eisinsel','wiese','riff'][i]].height*.8):spr(g,c?tint('isle',c,'color'):I.isle,245,77,.4);
@@ -505,35 +525,49 @@ function mapDraw(){
   if(i===1){spr(g,I.acacia,165,294,.3,-62,4);spr(g,I[won[1]?'lion2':'lion0w'],190,560,.15,66,18)}
   if(i===2)spr(g,I[won[2]?'pin2':'pin0w'],160,520,.16,66,18);if(i===3)spr(g,I[won[3]?'sau2':'sau0w'],180,512,.165,66,18);if(i===4)spr(g,I[won[4]?'okt2':'okt0w'],205,424,.2,66,18);
   g.restore()});
- const[x,y]=pos(lv);g.save();g.translate(x-50,y+30);g.scale(.66,.66);girl(g,'cheer',T);g.restore();
+ if((lv>=5)!=seite)return;const[x,y]=pos(lv);g.save();g.translate(x-50,y+30);g.scale(.66,.66);girl(g,'cheer',T);g.restore();
 }
-function nodes(){$('nodes').innerHTML=LV.map(([n],i)=>{const[x,y]=pos(i);return`<button class="node on" data-i="${i}" style="left:${x}px;top:${y}px" aria-label="Level ${i+1}: ${n}">${i+1}<span>${n}${won[i]?' ★':''}</span></button>`}).join('')}
+function bogen(){g.save();g.lineCap='butt';const k=Math.min(W*.62,H*.5);['#ff4a4a','#ff962e','#ffd23f','#3cc95a','#2f9df0','#5a5cf0','#b45cf0'].forEach((c,i)=>{g.beginPath();g.arc(W/2,H*.72,k-i*k*.05,Math.PI,TAU);g.lineWidth=k*.052;g.strokeStyle=c;g.stroke()});g.restore()}
+function insel2(){for(let j=5;j<10;j++){const[x,y]=pos(j),z=offen(j);g.save();g.translate(x,y+14+Math.sin(T*1.5+j)*3);const s=H<500?.72:.95;g.scale(s,s);if(!z)g.globalAlpha=.5;
+  g.save();g.translate(0,34);g.scale(1.5,.8);cloud(0,0,1);cloud(-34,8,.8);cloud(36,6,.8);g.restore();
+  if(j===5){spr(g,I.ball,150,418,.25,-60,6);spr(g,I[won[5]?'fla2':'fla0w'],250,745,.12,62,18)}
+  if(j===6){spr(g,I.tanne,141,390,.26,-62,8);spr(g,I.tanne,141,390,.18,-32,12);spr(g,I.pin2,160,520,.16,62,18)}
+  if(j===7){spr(g,I.shroom,132,166,.5,-62,10);spr(g,I.shroom,132,166,.32,-26,16);spr(g,I[won[7]?'elef2':'elef0w'],220,526,.17,62,18)}
+  if(j===8&&K2){spr(g,K2,138,293,.32,-60,14);spr(g,K2,138,293,.22,58,16)}
+  if(j===9){g.save();g.translate(0,-46+Math.sin(T*3)*3);g.rotate(Math.sin(T*2.4)*.05);for(let q=0;q<10&&z;q++){g.save();g.rotate(q/10*TAU+T*.3);g.fillStyle='#fff3b066';g.beginPath();g.moveTo(0,0);g.lineTo(-16,-120);g.lineTo(16,-120);g.fill();g.restore()}
+   g.beginPath();g.roundRect(-46,-14,92,66,8);fs(g,'#ff5d5d',4);g.beginPath();g.rect(-10,-14,20,66);fs(g,'#ffd23f',4);g.beginPath();g.roundRect(-54,-34,108,26,8);fs(g,'#ff7a7a',4);g.beginPath();g.rect(-11,-34,22,26);fs(g,'#ffd23f',4);el(g,-20,-46,20,12,'#ffd23f',4,.4);el(g,20,-46,20,12,'#ffd23f',4,-.4);el(g,0,-40,9,8,'#ffb21e',4);g.restore()}
+  g.restore()}}
+const K2=new Image();K2.src='img/kristall.webp';
+function nodes(){$('nodes').innerHTML=LV.map(([n],i)=>{if((i>=5)!=seite)return'';const[x,y]=pos(i),z=offen(i),nm=i===9&&won[9]?'Das große Fest':n;return`<button class="node ${won[i]?'ok':z?'on':'zu'}" data-i="${i}" style="left:${x}px;top:${y}px" aria-label="Level ${i+1}: ${nm}${z?'':', noch verschlossen'}">${z?i+1:'<svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2h1.500a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2.500 0h5V8a2.500 2.500 0 0 0-5 0z"/></svg>'}<span>${nm}${won[i]?' ★':''}</span></button>`}).join('');$('mp').textContent=seite?'◀ Welten 1 bis 5':'Welten 6 bis 10 ▶'}
+$('mp').onclick=()=>{seite=1-seite;nodes()};
 let tt;function toast(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,2600)}
 
 /* ---------- Raetsel ---------- */
 let Q,speaking=0,runId=0;
 function say(s,dl){const l=LINES[Q.z+'|'+s];speaking=T+(l?l[1]:Math.max(1.500,s.length*.065));$('qt').textContent=s;line(s,dl)}
-function voice(s){try{speechSynthesis.cancel();if(muted)return;const u=new SpeechSynthesisUtterance(s);u.lang='de-DE';u.pitch=1.200;u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+function voice(s,h=1.2,v=.95){try{speechSynthesis.cancel();if(muted)return;const u=new SpeechSynthesisUtterance(s);u.lang='de-DE';u.pitch=h;u.rate=v;speechSynthesis.speak(u)}catch(e){}}
 const btns=(a,f)=>{$('ans').innerHTML='';a.forEach(([s,c],i)=>{const b=document.createElement('button');if(c){const k=document.createElement('i');k.style.background=s.includes('Streifen')?'repeating-linear-gradient(105deg,#ff9a2e 0 13px,#3b2140 13px 19px)':c;b.append(k)}b.append(s);if(a.length===1)b.className='wide';b.onclick=()=>f(i,b);$('ans').append(b)})};
 function talk(z){duck(.28);G.st='talk';G.vx=0;G.face=1;inp.l=inp.r=inp.j=0;Q={z,n:-1};$('talk').hidden=false;$('pad').hidden=true;say(TIERE[z].hi);btns([['Ich helfe dir!']],ask)}
 function ask(){Q.n++;const q=TIERE[Q.z].q[Q.n];if(!q)return bye();snd('grab');say(q.q);let first=1;const a=q.a.map((v,i)=>[v[0],v[1],i]).sort(()=>Math.random()-.5);$('ans').className=a.length>3?'four':'';btns(a,(i,b)=>{
   if(Q.lock)return;const v=a[i],col=q.a[0][1];
   if(v[v.length-1]===0){Q.lock=1;b.className='yes';A[Q.z].tt=0;if(!Q.n)A[Q.z].go=1;if(first){got+=3;hud();puff(G.x,G.y-150,'#ffd23f',12)}snd('win');G.st='cheer';say(q.ok,.55);const id=runId;setTimeout(()=>{Q.lock=0;if(scr!=='play'||id!==runId)return;G.st='talk';$('ans').className='';btns([[first?'Weiter (+3 Sterne)':'Weiter']],ask)},900)}
   else{first=0;b.className='no';b.disabled=true;snd('no');A[Q.z].tt=1.2;A[Q.z].tint=col?v[1]:null;say(col?`${v[0]}? Haha, so sehe ich doch nicht aus! Probier es noch mal.`:'Fast! Probier es noch mal.',.35)}})}
+function geschafft(){won[lv]=1;stz[lv]=Math.max(stz[lv],got);try{localStorage.dalia1=won.join('');localStorage.dalia2=JSON.stringify(stz)}catch(e){}}
+function weiter(){const n=lv;let neu=n<9&&offen(n+1)&&!won[n+1];if(neu){lv=n+1}seite=+(lv>=5);show('map');if(neu)toast(`Neue Welt freigeschaltet: ${n===8?'Was da wohl wartet?':LV[n+1][0]}`)}
 const total=()=>ST.filter(s=>!s.heart).length+C.length+zoo().length*9;
 function bye(){hush();duck(.55);const z=Q.z;A[z].done=1;$('talk').hidden=true;$('pad').hidden=false;G.st='go';if(G.hp<3){G.hp++;hud()}
- if(zoo().every(p=>A[p.z].done)){G.st='cheer';$('pad').hidden=true;won[lv]=1;try{localStorage.dalia1=won.join('')}catch(e){}snd('win');for(let i=0;i<4;i++)puff(G.x-150+i*70,-230,['#ff5d5d','#ffd23f','#35c98c','#8a5cf0'][i],14);
-  $('wt').textContent=`${zoo().map(p=>TIERE[p.z].n).join(', ').replace(/, ([^,]*)$/,' und $1')} haben ihre Farben zurück. Du hast ${got} von ${total()} Sternen.${won.every(Boolean)?' Du hast alle Welten geschafft!':''}`;const id=runId;setTimeout(()=>{if(id===runId)$('win').hidden=false},1300)}}
+ if(zoo().every(p=>A[p.z].done)){G.st='cheer';$('pad').hidden=true;geschafft();snd('win');for(let i=0;i<4;i++)puff(G.x-150+i*70,-230,['#ff5d5d','#ffd23f','#35c98c','#8a5cf0'][i],14);
+  $('wt').textContent=`${zoo().map(p=>TIERE[p.z].n).join(', ').replace(/, ([^,]*)$/,' und $1')} haben ihre Farben zurück. Du hast ${got} von ${total()} Sternen.`;const id=runId;setTimeout(()=>{if(id===runId)$('win').hidden=false},1300)}}
 
 /* ---------- Ton: nur echte Aufnahmen ---------- */
 const LOOP={savanne:57.51372,dschungel:59.42857,karte:57.14286,eis:52.36707,hof:40.67556,tief:43.20327},AUD=['jump','whee','grab','land','squash','au','star','no','win','splash','dolph','boing','karte','dschungel','savanne','stimmen'],LINES={"tiger|Hallo Dalia! Ich bin der Tiger. Oje, jemand hat meine Farbe gestohlen!":[0.27,5.613],"tiger|Welche Farbe hat mein Fell?":[6.133,1.972],"tiger|Juhu! Orange mit schwarzen Streifen. Jetzt bin ich wieder ich!":[8.355,4.863],"tiger|Blau? Haha, so sehe ich doch nicht aus! Probier es noch mal.":[13.467,4.539],"tiger|Grün? Haha, so sehe ich doch nicht aus! Probier es noch mal.":[18.256,5.471],"tiger|Wozu sind meine Streifen gut?":[23.977,2.385],"tiger|Genau! Im hohen Gras kann mich fast niemand sehen.":[26.612,3.653],"tiger|Was kann ich besser als die meisten Katzen?":[30.515,2.878],"tiger|Richtig! Tiger lieben Wasser und schwimmen sehr gut.":[33.643,4.07],"tiger|Fast! Probier es noch mal.":[37.963,2.043],"elef|Tröööt! Ich bin der Elefant. Meine Farbe ist auch weg. Hilfst du mir?":[40.256,5.579],"elef|Welche Farbe habe ich?":[46.085,1.656],"elef|Danke! Grau steht mir einfach am besten.":[47.991,2.949],"elef|Rosa? Haha, so sehe ich doch nicht aus! Probier es noch mal.":[51.19,4.755],"elef|Gelb? Haha, so sehe ich doch nicht aus! Probier es noch mal.":[56.195,4.768],"elef|Wobei helfen mir meine großen Ohren?":[61.213,2.478],"elef|Ja! Ich fächle mir damit kühle Luft zu.":[63.941,3.056],"elef|Wie nennt man ein Elefantenbaby?":[67.247,2.106],"elef|Stimmt! Ein Elefantenkalb wiegt schon bei der Geburt ungefähr 100 Kilo.":[69.603,4.974],"elef|Fast! Probier es noch mal.":[74.827,2.081],"lion|Roaaar! Ich bin der Löwe. Ohne Farbe erkennt mich niemand als König!":[77.157,6.508],"lion|Welche Farbe hat mein Fell?":[83.915,1.712],"lion|Roaaar! Goldgelb wie die Savanne.":[85.877,3.964],"lion|Lila? Haha, so sehe ich doch nicht aus! Probier es noch mal.":[90.092,4.5],"lion|Türkis? Haha, so sehe ich doch nicht aus! Probier es noch mal.":[94.841,5.049],"lion|Wer geht bei uns meistens auf die Jagd?":[100.14,2.355],"lion|Genau! Die Löwinnen jagen zusammen im Team.":[102.745,3.13],"lion|Wie heißt eine Löwenfamilie?":[106.125,1.965],"lion|Richtig! Wir Löwen leben im Rudel.":[108.34,2.754],"lion|Fast! Probier es noch mal.":[111.344,1.976],"gir|Huhu, hier oben! Ich bin die Giraffe. Siehst du irgendwo meine Farbe?":[113.57,5.59],"gir|Wie sehe ich richtig aus?":[119.409,2.075],"gir|Wunderbar! Gelb mit braunen Flecken. Jede Giraffe hat ihr eigenes Muster.":[121.734,6.018],"gir|Rot? Haha, so sehe ich doch nicht aus! Probier es noch mal.":[128.002,5.7],"gir|Grün? Haha, so sehe ich doch nicht aus! Probier es noch mal.":[133.951,6.026],"gir|Wie viele Halswirbel hat mein langer Hals?":[140.228,2.914],"gir|Verrückt, oder? Nur 7, genauso viele wie bei dir!":[143.392,4.677],"gir|Welche Farbe hat meine lange Zunge?":[148.319,2.612],"gir|Ja! Die dunkle Farbe schützt sie vermutlich vor Sonnenbrand.":[151.181,4.35],"gir|Fast! Probier es noch mal.":[155.781,2.259],"fla|Hallöchen! Ich bin der Flamingo. So blass gehe ich nicht unter die Leute!":[158.29,5.426],"fla|Welche Farbe haben meine Federn?":[163.966,2.049],"fla|Traumhaft! Rosa von Kopf bis Fuß.":[166.265,3.546],"fla|Blau? Haha, so sehe ich doch nicht aus! Probier es noch mal.":[170.061,4.35],"fla|Orange? Haha, so sehe ich doch nicht aus! Probier es noch mal.":[174.661,4.67],"fla|Woher kommt meine rosa Farbe?":[179.58,2.057],"fla|Genau! Sie kommt von kleinen Krebsen und Algen, die ich fresse.":[181.887,4.058],"fla|Welche Farbe haben Flamingo-Küken?":[186.195,2.272],"fla|Stimmt! Sie sind erst grau und werden später rosa.":[188.717,3.766],"fla|Fast! Probier es noch mal.":[192.733,2.218],"pin|Brrr, hallo Dalia! Ich bin der Pinguin. Der Eiswind hat meine Farben weggepustet!":[0.27,6.151,"tiere2"],"pin|Wie sehe ich richtig aus?":[6.671,1.992,"tiere2"],"pin|Hurra! Schwarz und weiß, wie ein feiner Frack.":[8.913,3.907,"tiere2"],"pin|Rot? Haha, so sehe ich doch nicht aus! Probier es noch mal.":[13.07,5.0,"tiere2"],"pin|Lila? Haha, so sehe ich doch nicht aus! Probier es noch mal.":[18.319,5.364,"tiere2"],"pin|Womit schwimme ich so schnell?":[23.934,1.959,"tiere2"],"pin|Genau! Fliegen kann ich nicht, aber unter Wasser sause ich wie ein Pfeil.":[26.143,5.164,"tiere2"],"pin|Wo wohnt in der Natur kein einziger Pinguin?":[31.557,3.283,"tiere2"],"pin|Richtig! Eisbären und Pinguine treffen sich nur im Zoo.":[35.09,4.216,"tiere2"],"pin|Fast! Probier es noch mal.":[39.556,2.126,"tiere2"],"wal|Hoho! Ich bin das Walross. Ohne Farbe hält mich jeder für einen Schneehaufen!":[41.932,5.964,"tiere2"],"wal|Welche Farbe hat meine Haut?":[48.146,2.187,"tiere2"],"wal|Hoho! Zimtbraun, das bin ich.":[50.583,3.203,"tiere2"],"wal|Grün? Haha, so sehe ich doch nicht aus! Probier es noch mal.":[54.036,4.615,"tiere2"],"wal|Pink? Haha, so sehe ich doch nicht aus! Probier es noch mal.":[58.901,5.437,"tiere2"],"wal|Wobei helfen mir meine langen Zähne?":[64.588,2.689,"tiere2"],"wal|Ja! Ich hake sie ins Eis und ziehe mich daran hoch.":[67.527,3.87,"tiere2"],"wal|Was esse ich am liebsten?":[71.647,1.74,"tiere2"],"wal|Lecker! Am Tag schaffe ich ein paar Tausend Muscheln.":[73.637,3.767,"tiere2"],"wal|Fast! Probier es noch mal.":[77.654,1.942,"tiere2"],"puf|Krah, hallo! Ich bin der Papageitaucher. Mein schöner Schnabel ist ganz blass!":[79.846,5.453,"tiere2"],"puf|Welche Farbe hat mein Schnabel im Sommer?":[85.548,2.413,"tiere2"],"puf|Juhu! Er leuchtet orange, darum nennt man mich auch Clown der Meere.":[88.211,4.774,"tiere2"],"puf|Blau? Haha, so sehe ich doch nicht aus! Probier es noch mal.":[93.234,4.143,"tiere2"],"puf|Grau? Haha, so sehe ich doch nicht aus! Probier es noch mal.":[97.627,4.561,"tiere2"],"puf|Wo ziehe ich mein Küken groß?":[102.438,2.044,"tiere2"],"puf|Genau! Ich grabe eine Höhle, tief in den Boden.":[104.732,3.314,"tiere2"],"puf|Was kann ich besonders gut?":[108.296,1.713,"tiere2"],"puf|Stimmt! Ich tauche bis zu 60 Meter tief nach Fischen.":[110.259,3.656,"tiere2"],"puf|Fast! Probier es noch mal.":[114.166,1.873,"tiere2"],"kuh|Muuuh! Ich bin die Kuh. Hast du irgendwo meine Flecken gesehen?":[0.27,4.879,"tiere3"],"kuh|Welche Farbe haben meine Flecken?":[5.399,2.051,"tiere3"],"kuh|Muuuh! Braune Flecken auf weißem Fell. Wie schön!":[7.7,4.603,"tiere3"],"kuh|Blau? Haha, so sehe ich doch nicht aus! Probier es noch mal.":[12.553,4.663,"tiere3"],"kuh|Grün? Haha, so sehe ich doch nicht aus! Probier es noch mal.":[17.466,5.09,"tiere3"],"kuh|Wie nennt man Tiere wie mich, die ihr Futter zweimal kauen?":[22.806,3.693,"tiere3"],"kuh|Richtig! Erst schlucke ich das Gras, später kaue ich es noch einmal.":[26.749,4.758,"tiere3"],"kuh|Was macht man aus meiner Milch?":[31.757,1.932,"tiere3"],"kuh|Genau! Und Butter, Joghurt und Sahne auch.":[33.94,3.504,"tiere3"],"kuh|Fast! Probier es noch mal.":[37.694,2.129,"tiere3"],"sau|Oink, oink! Ich bin das Schwein. So blass erkennt mich keiner im Stall!":[40.073,6.015,"tiere3"],"sau|Welche Farbe habe ich?":[46.338,1.905,"tiere3"],"sau|Oink! Rosa vom Rüssel bis zum Ringelschwanz.":[48.493,3.906,"tiere3"],"sau|Gelb? Haha, so sehe ich doch nicht aus! Probier es noch mal.":[52.649,4.802,"tiere3"],"sau|Türkis? Haha, so sehe ich doch nicht aus! Probier es noch mal.":[57.7,5.331,"tiere3"],"sau|Warum wälze ich mich im Schlamm?":[63.282,2.236,"tiere3"],"sau|Ja! Ich kann kaum schwitzen, und der Schlamm hält mich kühl.":[65.768,4.291,"tiere3"],"sau|Was kann ich besonders gut?":[70.309,2.123,"tiere3"],"sau|Stimmt! Meine Nase findet sogar Pilze unter der Erde.":[72.682,4.018,"tiere3"],"sau|Fast! Probier es noch mal.":[76.95,2.208,"tiere3"],"hahn|Kikerikiii! Ich bin der Hahn. So farblos hört mir kein Huhn mehr zu!":[79.407,5.518,"tiere3"],"hahn|Welche Farbe hat mein Kamm?":[85.176,2.09,"tiere3"],"hahn|Kikeriki! Knallrot, wie es sich gehört.":[87.516,3.477,"tiere3"],"hahn|Lila? Haha, so sehe ich doch nicht aus! Probier es noch mal.":[91.242,4.626,"tiere3"],"hahn|Grün? Haha, so sehe ich doch nicht aus! Probier es noch mal.":[96.118,4.656,"tiere3"],"hahn|Wann krähe ich besonders gern?":[101.024,2.303,"tiere3"],"hahn|Genau! Ich wecke den ganzen Hof.":[103.577,2.909,"tiere3"],"hahn|Wie lange brütet eine Henne, bis die Küken schlüpfen?":[106.736,3.13,"tiere3"],"hahn|Richtig! Nach etwa 21 Tagen piept es im Nest.":[110.116,3.845,"tiere3"],"hahn|Fast! Probier es noch mal.":[114.211,1.981,"tiere3"],"okt|Blubb, hallo! Ich bin die Krake. Mir ist vor Schreck alle Farbe weggeblieben!":[0.27,4.955,"tiere4"],"okt|Welche Farbe hatte ich vorher?":[5.475,2.097,"tiere4"],"okt|Blubb! Leuchtend rot. Kraken können ihre Farbe sogar selbst wechseln.":[7.822,4.993,"tiere4"],"okt|Blau? Haha, so sehe ich doch nicht aus! Probier es noch mal.":[13.064,4.442,"tiere4"],"okt|Grün? Haha, so sehe ich doch nicht aus! Probier es noch mal.":[17.757,4.495,"tiere4"],"okt|Wie viele Arme habe ich?":[22.502,1.976,"tiere4"],"okt|Richtig! Acht Arme, da kann ich dich achtmal umarmen.":[24.727,4.02,"tiere4"],"okt|Wie viele Herzen habe ich?":[28.998,1.985,"tiere4"],"okt|Unglaublich, aber wahr! In mir schlagen drei Herzen.":[31.233,3.904,"tiere4"],"okt|Fast! Probier es noch mal.":[35.387,1.974,"tiere4"],"tur|Huhu, nur keine Eile! Ich bin die Schildkröte. Meine Farbe ist mir davongeschwommen.":[37.61,6.319,"tiere4"],"tur|Welche Farbe habe ich?":[44.179,1.523,"tiere4"],"tur|Wie schön! Grün wie das Seegras.":[45.952,2.875,"tiere4"],"tur|Rosa? Haha, so sehe ich doch nicht aus! Probier es noch mal.":[49.077,4.226,"tiere4"],"tur|Orange? Haha, so sehe ich doch nicht aus! Probier es noch mal.":[53.554,4.424,"tiere4"],"tur|Wo lege ich meine Eier?":[58.228,1.623,"tiere4"],"tur|Genau! Ich vergrabe sie nachts im warmen Sand.":[60.101,2.967,"tiere4"],"tur|Womit atme ich?":[63.318,1.339,"tiere4"],"tur|Stimmt! Darum schwimme ich zum Luftholen immer wieder nach oben.":[64.908,3.85,"tiere4"],"tur|Fast! Probier es noch mal.":[69.007,2.021,"tiere4"],"sep|Hihi, hallo! Ich bin das Seepferdchen. Ohne Farbe sehe ich aus wie Seegras!":[71.278,6.5,"tiere4"],"sep|Welche Farbe habe ich?":[78.028,1.74,"tiere4"],"sep|Hihi! Gelb wie die Sonne über dem Meer.":[80.018,3.038,"tiere4"],"sep|Blau? Haha, so sehe ich doch nicht aus! Probier es noch mal.":[83.305,4.443,"tiere4"],"sep|Rot? Haha, so sehe ich doch nicht aus! Probier es noch mal.":[87.998,4.881,"tiere4"],"sep|Was bin ich eigentlich?":[93.129,1.773,"tiere4"],"sep|Überraschung! Ich bin wirklich ein Fisch.":[95.153,3.024,"tiere4"],"sep|Wer trägt bei uns die Babys im Bauch?":[98.427,2.298,"tiere4"],"sep|Richtig! Bei uns bekommen die Papas die Kinder.":[100.975,3.133,"tiere4"],"sep|Fast! Probier es noch mal.":[104.357,1.857,"tiere4"]};
-const MUS=['dschungel','savanne','eis','hof','tief'];
-let ac,muted=false,buf={},cur=null,sp=null;
+const MUS=['dschungel','savanne','eis','hof','tief','karte','eis','tief','tief','dschungel'];
+let fest3=false,ac,muted=false,buf={},cur=null,sp=null;
 function load(){if(!ac||load.d)return;load.d=1;for(const n of AUD)ton(n)}
 function ton(n){if(!ac||ton[n])return;ton[n]=1;fetch(`snd/${n}.mp3`).then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).then(b=>{buf[n]=b;music()}).catch(()=>{ton[n]=0})}
 function play(n,v=1,loop=0,at=0,d,dl=0){if(!ac||muted||!buf[n])return null;const s=ac.createBufferSource(),k=ac.createGain();s.buffer=buf[n];if(LOOP[n]){s.loop=true;s.loopStart=.1;s.loopEnd=.1+LOOP[n];k.gain.setValueAtTime(0,ac.currentTime);k.gain.linearRampToValueAtTime(v,ac.currentTime+.6)}else k.gain.value=v;s.connect(k).connect(ac.destination);if(LOOP[n])at=.23;d?s.start(ac.currentTime+dl,at,d):s.start(0,at);s.k=k;return s}
 const snd=n=>{play(n,.8)};
-function music(){const n=scr==='play'?MUS[lv]:'karte';if(cur&&cur.n===n&&!muted)return;if(cur){try{const q=ac.currentTime,k=cur.s.k.gain;k.cancelScheduledValues(q);k.setValueAtTime(k.value,q);k.linearRampToValueAtTime(0,q+.4);cur.s.stop(q+.45)}catch(e){}cur=null}if(muted||document.hidden)return;const s=play(n,.55,1);if(s)cur={n,s}}
+function music(){const n=scr==='play'||scr==='w3'?(lv===9&&fest3?'savanne':MUS[lv]):'karte';if(scr==='w3')ton(n);if(cur&&cur.n===n&&!muted)return;if(cur){try{const q=ac.currentTime,k=cur.s.k.gain;k.cancelScheduledValues(q);k.setValueAtTime(k.value,q);k.linearRampToValueAtTime(0,q+.4);cur.s.stop(q+.45)}catch(e){}cur=null}if(muted||document.hidden)return;const s=play(n,.55,1);if(s)cur={n,s}}
 function duck(v){if(cur)cur.s.k.gain.setTargetAtTime(v,ac.currentTime,.15)}
 function hush(){if(sp){try{sp.stop()}catch(e){}sp=null}try{speechSynthesis.cancel()}catch(e){}}
 function line(s,dl=0){hush();const l=Q&&LINES[Q.z+'|'+s];const f=l&&(l[2]||'stimmen');if(l&&buf[f])sp=play(f,1,0,l[0],l[1],dl);else voice(s)}
@@ -541,12 +575,26 @@ const wake=()=>{try{ac=ac||new(window.AudioContext||webkitAudioContext)();if(ac.
 document.addEventListener('pointerdown',wake,true);document.addEventListener('click',wake,true);document.addEventListener('visibilitychange',()=>{inp.l=inp.r=inp.j=0;if(document.hidden)hush();music()});
 
 /* ---------- Ablauf ---------- */
-function show(s){scr=s;runId++;for(const i of['start','map','talk','win','hint','toast'])$(i).hidden=i!==s;$('back').hidden=s==='start';$('stars').hidden=$('hp').hidden=$('pad').hidden=s!=='play';hush();if(s==='map')nodes();if(s==='start'){sav=false;lv=0}music()}
+function show(s){scr=s;runId++;if(D3&&s!=='w3')D3.stopp();cv.hidden=s==='w3';for(const i of['start','map','talk','win','hint','toast','stk','urk'])$(i).hidden=i!==s;$('back').hidden=s==='start';$('stars').hidden=$('hp').hidden=$('pad').hidden=s!=='play';if(s==='w3'){$('stars').hidden=false;$('hp').hidden=lv>6}hush();if(s==='map')nodes();if(s==='start')sav=false;music()}
+let D3=null;
 $('go').onclick=()=>{show('map');lade(2).then(()=>lade(3)).then(()=>lade(4))};
-$('nodes').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i>1)toast(`${LV[i][0]} wird geladen …`);if(i>1){for(const k of[2,3,4])if(k!==i)for(const n of['tiere'+k,MUS[k]]){delete buf[n];ton[n]=0}ton('tiere'+i);ton(MUS[i])}lade(i).then(()=>{if(scr!=='map')return;$('toast').hidden=true;lv=i;reset();show('play')})};
-$('back').onclick=()=>show(scr==='play'?'map':'start');$('wb').onclick=()=>show('map');
+$('nodes').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(!offen(i)){const v=won.findIndex(x=>!x);snd('no');return toast(`Noch verschlossen! Schaff zuerst Level ${v+1}: ${v===9?'':LV[v][0]}.`)}if(i>4)return start3(i);if(i>1)toast(`${LV[i][0]} wird geladen …`);if(i>1){for(const k of[2,3,4])if(k!==i)for(const n of['tiere'+k,MUS[k]]){delete buf[n];ton[n]=0}ton('tiere'+i);ton(MUS[i])}lade(i).then(()=>{if(scr!=='map')return;$('toast').hidden=true;lv=i;reset();show('play')})};
+$('back').onclick=()=>show(scr==='play'||scr==='w3'?'map':'start');$('wb').onclick=weiter;
 $('again').onclick=()=>line($('qt').textContent);
 $('mute').onclick=()=>{muted=!muted;$('mw').setAttribute('d',muted?'M17 9l5 6M22 9l-5 6':'M17 9c1.5 2 1.5 4 0 6');music();if(muted)hush()};
+/* ---------- Welten 6 bis 10: 3D, wird bei Bedarf geladen ---------- */
+const ART={tiger:'der Tiger',elef:'der Elefant',lion:'der Löwe',gir:'die Giraffe',fla:'der Flamingo',pin:'der Pinguin',wal:'das Walross',puf:'der Papageitaucher',kuh:'die Kuh',sau:'das Schwein',hahn:'der Hahn',okt:'die Krake',tur:'die Schildkröte',sep:'das Seepferdchen'};
+const X3={inp,name:n=>ART[n],stern(n){got+=n;hud();snd('star')},hp:()=>G.hp,weh(){G.hp=Math.max(0,G.hp-1);hud();return G.hp},herz(n){G.hp=Math.min(3,G.hp+n);hud()},hint(t){$('hint').textContent=t;$('hint').hidden=!t},sag(t){hush();voice(t)},toast,
+ snd(n,r=1,v=.8){if(!ac||muted||!buf[n])return;const s=ac.createBufferSource(),k=ac.createGain();s.buffer=buf[n];s.playbackRate.value=r;k.gain.value=v;s.connect(k).connect(ac.destination);s.start()},
+ feier(){fest3=true;music()},
+ stick(a){$('stk').hidden=!a},pad(a){$('pad').hidden=!a;inp.l=inp.r=inp.j=0},
+ frage(t,b,f){hush();$('talk').hidden=false;$('qt').textContent=t;$('ans').className='';voice(t,.55,.9);btns(b.map(x=>[x]),i=>{snd('grab');hush();$('talk').hidden=true;f(i)})},
+ fertig(t){geschafft();$('wt').textContent=`${t} Du hast ${got} Sterne gesammelt.`;$('win').hidden=false;$('hint').hidden=$('toast').hidden=true;hush();voice(t)},
+ urkunde(){geschafft();const n=stz.reduce((a,b)=>a+b,0);$('ut').innerHTML=`<b>Dalia</b> hat allen 14 Tieren ihre Farben zurückgegeben, den Wolkendrachen Grauli zum Regenbogendrachen gemacht und die ganze Welt wieder bunt gemalt.<br><br><b>${n} Sterne</b> in 10 Welten`;$('urk').hidden=false;snd('win')}};
+function start3(i){const b=$('bl3');b.className='';b.textContent=i===9?'Dalia folgt der Spur …':`${LV[i][0]} wird aufgebaut …`;b.hidden=false;b.offsetWidth;b.style.opacity=1;
+ const zu=()=>{b.style.opacity=0;setTimeout(()=>{if(b.style.opacity==='0')b.hidden=true},550)};
+ setTimeout(async()=>{try{for(const k of['tiere2','tiere3','tiere4'])if(buf[k]){delete buf[k];ton[k]=0}D3=D3||await import('./welt3d.js?v=1');lv=i;fest3=false;got=0;G.hp=3;hud();if(i===9)ton('savanne');show('w3');await D3.start(i,X3);if(i<9)zu();else zu()}catch(e){console.error(e);zu();show('map');toast('Diese Welt konnte nicht geladen werden. Bitte versuch es noch einmal.')}},560)}
+$('uf').onclick=()=>$('urk').hidden=true;$('uk').onclick=()=>{seite=1;show('map')};
 /* Steuerung: linker Daumen laufen (auch zwischen den Pfeilen rutschen), rechter Daumen springen */
 {const lr=$('lr'),setLR=e=>{const b=lr.getBoundingClientRect(),r=e.clientX>b.left+b.width/2;inp.r=+r;inp.l=+!r;$('bl').className=r?'':'dn';$('br').className=r?'dn':''},off=()=>{inp.l=inp.r=0;$('bl').className=$('br').className=''};
  let id=null;lr.addEventListener('pointerdown',e=>{e.preventDefault();id=e.pointerId;try{lr.setPointerCapture(id)}catch(_){}setLR(e)});lr.addEventListener('pointermove',e=>{if(e.pointerId===id)setLR(e)});
@@ -554,20 +602,21 @@ $('mute').onclick=()=>{muted=!muted;$('mw').setAttribute('d',muted?'M17 9l5 6M22
  const up=$('bj');for(const o of[up,cv]){o.addEventListener('pointerdown',e=>{e.preventDefault();if(o===cv&&e.clientX<W/2)return;up.className='dn';press()});for(const n of['pointerup','pointercancel'])o.addEventListener(n,()=>{up.className='';unpress()})}}
 document.addEventListener('contextmenu',e=>e.preventDefault());
 const KEY={ArrowLeft:'l',a:'l',ArrowRight:'r',d:'r'};
-addEventListener('keydown',e=>{if(e.repeat)return;if(KEY[e.key]&&scr==='play'&&$('talk').hidden)inp[KEY[e.key]]=1;else if((e.key===' '||e.key==='ArrowUp'||e.key==='w')&&(e.target===document.body)){e.preventDefault();press()}});
+addEventListener('keydown',e=>{if(e.repeat)return;if(KEY[e.key]&&(scr==='play'||scr==='w3')&&$('talk').hidden)inp[KEY[e.key]]=1;else if((e.key===' '||e.key==='ArrowUp'||e.key==='w')&&(e.target===document.body)){e.preventDefault();press()}});
 addEventListener('keyup',e=>{if(KEY[e.key])inp[KEY[e.key]]=0;else if(e.key===' '||e.key==='ArrowUp'||e.key==='w')unpress()});
-try{const w=localStorage.dalia1||'';won=[0,1,2,3,4].map(i=>+w[i]||0)}catch(e){}
+try{const w=localStorage.dalia1||'';won=won.map((_,i)=>+w[i]||0);JSON.parse(localStorage.dalia2||'[]').forEach((v,i)=>stz[i]=+v||0);lv=Math.min(9,Math.max(0,won.findIndex((v,i)=>!v&&offen(i))));if(won.every(Boolean))lv=9;seite=+(lv>=5)}catch(e){}
 function frame(dt){T+=dt;g.setTransform(D,0,0,D,0,0);
  if(scr==='map')mapDraw();
+ else if(scr==='w3')return;
  else if(scr==='play'){for(let r=dt;r>0;r-=.0167)step(Math.min(r,.0167));world(dt)}
- else if(!left){const p=H>W,z=view()*1.050,hy=H*(p?.76:.72);sky(hy,T*30);sea(hy,T*30,0,z);g.save();g.translate(W/2,hy);g.scale(z,z);const o=p?0:260;barrel(p?-265:-430,0);island({x:o,w:460,z:1});
+ else if(!left){const L0=lv;lv=0;const p=H>W,z=view()*1.050,hy=H*(p?.76:.72);sky(hy,T*30);sea(hy,T*30,0,z);g.save();g.translate(W/2,hy);g.scale(z,z);const o=p?0:260;barrel(p?-265:-430,0);island({x:o,w:460,z:1});
   g.save();g.translate(o-85,DECK);animal(g,'tiger',1,T,'',1);g.restore();g.save();g.translate(o+85,DECK+4);g.scale(-1,1);animal(g,'elef',2,T+1,'');g.restore();g.restore();
   {const a=Math.sin(T*1.600)*.26,L=p?H*.27:H*.3,k=p?Math.min(W/390,H/800)*1.300:z*1.450,x0=p?W/2:W*.27;g.save();g.translate(x0,-12);g.rotate(-a);g.scale(k,k);cord(0,0,0,L/k,0);g.translate(0,L/k);girl(g,'hang',T,a*2);g.restore()}
-  sea(hy,T*30,1,z)}
+  sea(hy,T*30,1,z);lv=L0}
 }
-reset();size();addEventListener('resize',size);
+{const k=lv;reset(0);lv=k}size();addEventListener('resize',size);
 let last=0;const loop=n=>{const dt=clamp((n-last)/1000,0,.05);last=n;frame(dt);requestAnimationFrame(loop)};
-window.__t={get G(){return G},get P(){return P},get R(){return R},get J(){return J},get C(){return C},get A(){return A},get ST(){return ST},get K(){return K},set K(v){K=v},inp,press,unpress,good,step,frame,zx,reset,lade,get V(){return V}};
+window.__t={get G(){return G},get P(){return P},get R(){return R},get J(){return J},get C(){return C},get A(){return A},get ST(){return ST},get K(){return K},set K(v){K=v},inp,press,unpress,good,step,frame,zx,reset,lade,X3,start3,offen,get won(){return won},set won(v){won=v},get scr(){return scr},get D3(){return D3},get got(){return got},show,geschafft,get V(){return V}};
 requestAnimationFrame(loop);
 }
 </script></body></html>
