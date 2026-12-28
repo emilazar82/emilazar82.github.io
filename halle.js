@@ -2,7 +2,7 @@ import * as THREE from './lib/three.js';
 import { baueFigur, studio } from './figur.js?v=3';
 import { Reflector } from './lib/Reflector.js?v=3';
 import { RoomEnvironment } from './lib/RoomEnvironment.js?v=3';
-import SPIELE from './spiele.js?v=10';
+import SPIELE from './spiele.js?v=11';
 
 const $ = i => document.getElementById(i);
 let halt = false;
