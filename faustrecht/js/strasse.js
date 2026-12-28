@@ -1,9 +1,9 @@
 // Neonmeile: Häuserzeile mit Läden, Gassen, Leuchtreklamen und Straßenmöbeln. Einheit: Meter, x entlang der Straße, Kamera blickt nach -z.
-import { THREE, G, hash, clamp } from './core.js?v=6';
-import { pbr, lampe, U } from './licht.js?v=6';
-import { kiste, bund, M } from './form.js?v=6';
-import { stoff, mod, fenster, tex } from './foto.js?v=6';
-import { wand } from './bau.js?v=6';
+import { THREE, G, hash, clamp } from './core.js?v=7';
+import { pbr, lampe, U } from './licht.js?v=7';
+import { kiste, bund, M } from './form.js?v=7';
+import { stoff, mod, fenster, tex } from './foto.js?v=7';
+import { wand } from './bau.js?v=7';
 export const LICHTER = [], NEON = [], DAMPF = []; const FZ = -5.2, GW = .14;
 const std = (o, art) => pbr(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .8, ...o }), art);
 let T = {}; const add = (m, g, mt, f) => (T[m] = T[m] || []).push([g, mt, f]); const B = (w, h, d) => new THREE.BoxGeometry(w, h, d), Z = (r, h, n = 10, r2 = r) => new THREE.CylinderGeometry(r, r2, h, n);

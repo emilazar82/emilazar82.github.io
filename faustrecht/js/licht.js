@@ -1,7 +1,7 @@
 // myhood – Licht und Oberflächen: Himmel, Nebel nach Entfernung und Höhe, PBR-Oberflächen aus mehrlagigem Rauschen (fbm),
 // Umgebungsverdeckung, Bloom nur auf Lampen, ACES mit warmen Lichtern und kühlen Schatten.
 // Das vermessene Gelände bleibt unangetastet: das Rauschen formt nur die Oberfläche (Farbe, Rauheit, Normalen), nie die Höhe.
-import { THREE, G, clamp, lerp } from './core.js?v=6';
+import { THREE, G, clamp, lerp } from './core.js?v=7';
 
 const mobil = matchMedia('(pointer:coarse)').matches;
 /* ---------- fbm-Textur: Normale (xy), Höhe (b), Rauheit (a), nahtlos kachelbar ---------- */
