@@ -271,7 +271,7 @@ async function wolkenreise(){
   const gm=std(0x59607a,.95,0,{emissive:0x1c2140,emissiveIntensity:.6}),GW=[];for(let i=0;i<17;i++){let z=-150-i*76;if(TORE.some(t=>Math.abs(z-t)<34))z-=44;const g=tusche(wg,gm.clone(),.09);g.scale.setScalar(1.25);const b=new THREE.Mesh(tube([[0,-1,0,.14],[.5,-2,0,.12],[-.2,-2.2,0,.12],[.3,-3.6,0,.03]],6,14),lampe(9,8,2.5));g.add(b);W.scene.add(g);GW.push({g,b,z,p:rnd(6),a:rnd(3,8+i*.35),y:rnd(8,22),v:rnd(.5,.9)+i*.02})}
   const dr=drache(W);dr.fluegel=1;dr.g.visible=false;
   const p=V(0,13,30),v=V();let t=0,inv=2,cp=30,ruhe=0;const ziel=-1465,zi=await karte(W,'puf2',7);zi.position.set(mitte(ziel),9,ziel-9);{const w=tusche(wg,std(0xffffff,.95,0,{emissive:0x9fb8dc,emissiveIntensity:.25}),0);w.scale.setScalar(4.4);w.position.set(mitte(ziel),6.5,ziel-10);W.scene.add(w)}
-  X.stick(true);X.hint('Zieh mit dem Daumen, um den Ballon zu lenken!');kamera(V(0,16,44),V(0,14,10),0);
+  X.stick(true);X.hint('Zieh mit dem Daumen, um den Ballon zu lenken!');X.sag('Zieh mit dem Daumen, um den Ballon zu lenken!');kamera(V(0,16,44),V(0,14,10),0);
   W.zust={p,tore,GW,mitte,ziel};
   W.lauf(dt=>{t+=dt;const[ix,iy]=ach(),ende=p.z<ziel+6;const vz=ende?0:15.5+Math.min(4,t*.04);v.x=mix(v.x,ix*13,1-Math.exp(-dt*3));v.y=mix(v.y,iy*9,1-Math.exp(-dt*3));v.z=mix(v.z,-vz,1-Math.exp(-dt*2));p.addScaledVector(v,dt);p.x=clamp(p.x,mitte(p.z)-20,mitte(p.z)+20);p.y=clamp(p.y,Math.max(HH(p.x,p.z)+2.5,3),27);
    B.position.copy(p);B.position.y+=-2.6+Math.sin(t*1.6)*.15;B.rotation.set(v.y*.012,-v.x*.012,-v.x*.022);fl.scale.set(1,.6+iy*.5+Math.random()*.3+.3,1);D.pose(ruhe>0?'jubel':'steh',t);ruhe-=dt;
@@ -303,7 +303,7 @@ async function rodelberg(){
   function zack(x,z){const g=new THREE.Mesh(new THREE.ConeGeometry(.9,1.3,5),std(0xe9f4ff,.5));g.position.set(x,HH(x,z)+.2,z);g.castShadow=true;W.scene.add(g)}
   const S=sterne(W,stS,.5),pf=funken(W,260,.55),fr=[];for(const[i,nm]of['pin2','wal2','puf2'].entries()){const c=await karte(W,nm,3.4),zz=-LG-14-i*3;c.position.set(mitte(zz)+(i-1)*5,HH(mitte(zz)+(i-1)*5,zz),zz);fr.push(c)}
   {const b=tusche(regenbogenG(9,.7),std(0xffffff,.4,0,{vertexColors:true}),.06);b.position.set(mitte(-LG),HH(mitte(-LG),-LG),-LG);W.scene.add(b)}
-  let x=0,vx=0,pz=10,y=HH(0,10),vy=0,luft=false,sp=13,t=0,inv=2,cp=10,kipp=0,jw=0;const p=V();X.hint('Links und rechts lenken, mit der gelben Taste springen!');kamera(V(0,8,22),V(0,2,0),0);
+  let x=0,vx=0,pz=10,y=HH(0,10),vy=0,luft=false,sp=13,t=0,inv=2,cp=10,kipp=0,jw=0;const p=V();X.hint('Links und rechts lenken, mit der gelben Taste springen!');X.sag('Links und rechts lenken, mit der gelben Taste springen!');kamera(V(0,8,22),V(0,2,0),0);
   W.zust={get p(){return p},SM,mitte,RA,get luft(){return luft},LG};
   W.lauf(dt=>{t+=dt;const[ax]=ach(),ix=clamp(ax+X.inp.r-X.inp.l,-1,1),ende=pz<-LG-2,l=clamp(-pz/LG,0,1);sp=mix(sp,ende?0:17+l*8,1-Math.exp(-dt*(ende?1.6:.9)));vx=mix(vx,ix*13,1-Math.exp(-dt*(luft?1.6:4.5)));pz-=sp*dt;const c=mitte(pz);x+=vx*dt+(c-mitte(pz+sp*dt));if(Math.abs(x-c)>10.4){x=c+Math.sign(x-c)*10.4;vx*=-.3}
    const bo=HH(x,pz),sprung=X.inp.j||tasten.has(' ');let ra=0;for(const r of RA){const d=r.z+3-pz;if(d>0&&d<6.4&&Math.abs(x-r.x)<4.9)ra=.1+1.6*(d/6)**2}
