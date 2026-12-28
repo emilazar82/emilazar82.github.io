@@ -139,5 +139,15 @@ export default [
   "akz": "#ff5a5f",
   "at": "#2b0006",
   "url": "https://emilazar82.github.io/mueckenalarm/"
+ },
+ {
+  "id": "faustrecht",
+  "t": "Faustrecht",
+  "art": "3D-Prügelspiel",
+  "satz": "Zehn Viertel, zehn Bosse, zwei Fäuste.",
+  "ton": "#3a0f3a",
+  "akz": "#ffd24a",
+  "at": "#1c0a04",
+  "url": "https://emilazar82.github.io/faustrecht/"
  }
 ];

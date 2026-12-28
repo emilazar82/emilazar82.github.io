@@ -1,0 +1,40 @@
+{
+ "name": "Faustrecht",
+ "short_name": "Faustrecht",
+ "description": "Straßenprügler im Geist der 90er: Kämpf dich mit Kolja, Mara oder Hein durch zehn Viertel, von der Neonmeile über U-Bahn, Weihnachtsmarkt und Güterzug bis zum Leuchtturm. Mit zehn Bossen, Baseballschlägern, fliegenden Kisten, Regen, Schnee und Gewitter.",
+ "lang": "de",
+ "start_url": "./",
+ "scope": "./",
+ "id": "/faustrecht/",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "any",
+ "background_color": "#07060d",
+ "theme_color": "#07060d",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "symbol-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "symbol-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "symbol-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
