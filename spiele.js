@@ -1,4 +1,4 @@
-// Alle Spiele der Halle: neues Spiel hier eintragen, Reihenfolge = Reihenfolge in titel.webp
+// Alle Spiele der Halle (ab18 = steht in der Nachthalle hinter dem Codeschloss): neues Spiel hier eintragen, Reihenfolge = Reihenfolge in titel.webp
 export default [
  {
   "id": "trainerbank",
@@ -32,6 +32,7 @@ export default [
  },
  {
   "id": "myhood",
+  "ab18": true,
   "t": "myhood",
   "art": "Open World",
   "satz": "Idar-Oberstein als offene Spielwelt.",
@@ -42,6 +43,7 @@ export default [
  },
  {
   "id": "tehran-1405",
+  "ab18": true,
   "t": "Tehran 1405",
   "art": "Open World",
   "satz": "Verdien Millionen Tuman in Teheran.",
@@ -52,6 +54,7 @@ export default [
  },
  {
   "id": "motorrad-pruegelrennen",
+  "ab18": true,
   "t": "Motorrad-Prügelrennen",
   "art": "Rennspiel",
   "satz": "Zwei Runden, sieben Gegner, keine Regeln.",
@@ -62,6 +65,7 @@ export default [
  },
  {
   "id": "freie-stadt",
+  "ab18": true,
   "t": "Freie Stadt",
   "art": "Open World",
   "satz": "Absteigen, umsteigen, abhauen.",
@@ -142,6 +146,7 @@ export default [
  },
  {
   "id": "faustrecht",
+  "ab18": true,
   "t": "Faustrecht",
   "art": "3D-Prügelspiel",
   "satz": "Zehn Viertel, zehn Bosse, zwei Fäuste.",

@@ -14,3 +14,7 @@ https://emilazar82.github.io
 - `figur.js`: Roboter Joy, eigenes Modell samt Bewegungen
 
 Three.js (MIT, `lib/`), Schrift: Rethink Sans (OFL)
+
+## Zwei Bereiche
+
+Die Halle hat zwei Räume: Kinderhalle und Nachthalle (Erwachsene). Spiele mit `"ab18": true` in `spiele.js` stehen in der Nachthalle hinter dem Codeschloss (`schloss.js`), im Regal steuert die Liste `AB18` in `regal/index.html` dasselbe. Das Schloss hält Kinder fern, ist aber kein echter Zugriffsschutz. Oberflächen in `raum/`: Poly Haven und ambientCG (CC0), eigene Zeichnungen.
