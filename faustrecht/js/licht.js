@@ -1,7 +1,7 @@
 // myhood – Licht und Oberflächen: Himmel, Nebel nach Entfernung und Höhe, PBR-Oberflächen aus mehrlagigem Rauschen (fbm),
 // Umgebungsverdeckung, Bloom nur auf Lampen, ACES mit warmen Lichtern und kühlen Schatten.
 // Das vermessene Gelände bleibt unangetastet: das Rauschen formt nur die Oberfläche (Farbe, Rauheit, Normalen), nie die Höhe.
-import { THREE, G, clamp, lerp } from './core.js?v=4';
+import { THREE, G, clamp, lerp } from './core.js?v=5';
 
 const mobil = matchMedia('(pointer:coarse)').matches;
 /* ---------- fbm-Textur: Normale (xy), Höhe (b), Rauheit (a), nahtlos kachelbar ---------- */
@@ -33,6 +33,16 @@ vec3 himmel(vec3 d, vec3 so, float regen) {
   C.fog_pars_fragment = '#ifdef USE_FOG\nvarying vec3 vFogV; uniform vec3 fogColor; uniform float fogNear, fogFar;' + HIMMEL + '\n#endif';
   C.fog_fragment = `#ifdef USE_FOG
 { vec3 fw = vFogV * mat3(viewMatrix); float fd = length(fw); vec3 fr = fw / max(fd, 1e-3);
+ if (fogNear > 9.) { float q = pow(fd * (fogNear - 10.), 1.35) * mix(.40, 1., exp(-max(cameraPosition.y + fw.y - fogFar, 0.) * .10)); q = 1. - exp(-q);
+#ifdef LAMPE
+ q *= .55;
+#endif
+#ifdef ADDF
+ gl_FragColor.rgb *= 1. - q;
+#else
+ gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor, q);
+#endif
+ } else {
   float od = pow(fd * ${(0.00058).toFixed(6)} * (1. + fogNear * 1.3), 1.45), k = clamp(.022 * fw.y, -6., 30.);
   od += (.00027 + .0005 * smoothstep(.22, .02, fogColor.r) + .0009 * fogNear) * exp(-.022 * max(cameraPosition.y - fogFar, 0.)) * fd * (abs(k) > 1e-3 ? (1. - exp(-k)) / k : 1.);
   float f = 1. - exp(-od);
@@ -48,12 +58,12 @@ vec3 himmel(vec3 d, vec3 so, float regen) {
 #else
   gl_FragColor.rgb = mix(gl_FragColor.rgb, himmel(normalize(vec3(fr.x, max(fr.y, .015), fr.z)), fogColor, fogNear), f);
 #endif
-}
+} }
 #endif`;
 }
 
 /* ---------- PBR-Oberflächen: Farbe, Rauheit, Metall und Normalen aus Weltkoordinaten, je nach Material ---------- */
-const HILF = `
+export const HILF = `
 uniform sampler2D tR; uniform float uT, uNass, uReg, uSch; varying highp vec3 vWp; float spS = 0.;
 vec2 ring(vec2 p, float t) { vec2 r = vec2(0.); if (uReg < .5) return r; for (int k = 0; k < 2; k++) { vec2 q = p * (k == 0 ? 1.9 : 2.7) + float(k) * 7.3, i = floor(q), f = fract(q) - .5; float h = fract(sin(dot(i, vec2(127.1,311.7))) * 43758.5), T = t * 1.3 + h * 5., n = floor(T), a = T - n; h = fract(sin(dot(i + n * 1.7, vec2(269.5,183.3))) * 43758.5); vec2 d = f - (vec2(h, fract(h * 17.)) - .5) * .5; float l = length(d), z = l - a * .42; r += d / (l + .01) * sin(z * 55.) * smoothstep(.09, 0., abs(z)) * (1. - a) * step(l, .48); } return r; }
 vec4 pr(vec3 p, vec3 a, float k) { return texture2D(tR, a.y > .55 ? p.xz * k : a.x > a.z ? p.zy * k : p.xy * k); }

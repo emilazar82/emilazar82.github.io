@@ -1,5 +1,6 @@
 // Die zehn Abschnitte: Schauplatz, Licht, Wetter, Gegnerwellen, Gefahren und Gegenstände
-import * as B from './welten.js?v=4';
+import * as B from './welten.js?v=5';
+import { LOOKS } from './looks.js?v=5';
 const X = [-31, -21.5, -9, 3.5, 16, 27.5], w = (i, ...l) => ({ x: X[i], l });
 /* Welle: [Typ, Herkunft (1 rechts, -1 links, sonst Gasse), Waffe]. Ding: [Art, x, z, Inhalt]. liegt: [Waffe, x, z] */
 export const LEVEL = [
@@ -33,4 +34,4 @@ export const LEVEL = [
   { name: 'LEUCHTTURM', sub: 'Orkan auf der Mole', text: 'Am Ende der Mole wartet der Kapitän. Die See holt sich jeden, der nicht aufpasst. Ein Kampf noch.', bau: B.mole, wetter: 'sturm', nass: 1, stand: [-.2, -.6, -.6, true, .35, 0, 1.6], hemi: [0x5a6c9a, 0x1a2024, .85], spot: { f: 0xb0c8f0, k: 280, x: 2.6, y: 7.4, z: -5.4 }, dunst: 1.3, dunstF: [.10, .13, .17], blitz: 1, musik: 'finale', boss: 'kapitaen', gefahr: { art: 'welle', alle: 11 },
     wellen: [w(0, ['dock', 1, 'anker'], ['schlaeger', 1], ['punk', 1]), w(1, ['brocken', 1], ['katze', -1], ['dock', 1, 'fisch'], ['katze', 1]), w(2, ['brocken', 1], ['brocken', -1], ['punk', 1, 'messer'], ['punk', -1, 'messer']), w(3, ['schaffner', 1], ['dock', -1], ['katze', 1], ['schlaeger', 1, 'schlaeger']), w(4, ['viper', 1], ['brocken', -1], ['katze', 1], ['dock', 1, 'anker'], ['brocken', 1]), w(5, ['kapitaen', 1])],
     ding: [['kiste', -28, -1.6, 'brot'], ['fass', -21.4, -1.6, 'geld'], ['kiste', -15.4, -1.6, 'anker'], ['fass', -8.4, -1.6, 'brot'], ['kiste', -2.2, -1.6, 'rohr'], ['kiste', 5, -1.6, 'hahn'], ['fass', 9.4, -1.6, 'gold'], ['kiste', 14.6, -1.6, 'brot'], ['kiste', 20.2, -1.6, 'schlaeger'], ['fass', 21.4, -1.6, 'leben'], ['kiste', 22.6, -1.5, 'hahn']], liegt: [['anker', -25, .8], ['stein', -11.6, 1.2], ['schlaeger', 2, .6], ['anker', 18, 1.0]] } ];
-LEVEL.forEach((L, i) => { L.i = i; L.zmin ??= -2.05; L.zmax ??= 2.7; L.stand = L.stand.length === 7 ? L.stand : [L.stand[0], L.stand[1], L.stand[3], true, 0, 0, 1.55]; const s = new Set(L.wellen.flatMap(q => q.l.map(e => e[0]))); L.typen = [...s]; });
+LEVEL.forEach((L, i) => { L.i = i; L.foto = LOOKS[i]; L.zmin ??= -2.05; L.zmax ??= 2.7; L.stand = L.stand.length === 7 ? L.stand : [L.stand[0], L.stand[1], L.stand[3], true, 0, 0, 1.55]; const s = new Set(L.wellen.flatMap(q => q.l.map(e => e[0]))); L.typen = [...s]; });

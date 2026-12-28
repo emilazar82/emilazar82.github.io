@@ -1,6 +1,6 @@
 // Menschen: Körper aus MakeHuman/HumanForge (CC0), Bewegungen als körperunabhängige Drehungen, je Figur auf ihr Skelett gerechnet
-import { THREE, G } from './core.js?v=4';
-import { techniken, nachbessern } from './posen.js?v=4';
+import { THREE, G } from './core.js?v=5';
+import { techniken, nachbessern } from './posen.js?v=5';
 export const RAND = { l: new THREE.Color(1.5, .25, .8), r: new THREE.Color(.2, .55, 1.5) }, CLIP = {}; const NB = 22, DAT = {}, TEX = {};
 const roh = s => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; };
 export async function ladeBewegungen() { const d = await fetch('fig/bew.json').then(r => r.json()); for (const n in d.clips) { const c = d.clips[n]; CLIP[n] = { ...c, q: new Int16Array(roh(c.q)), p: new Int16Array(roh(c.p)), loop: /^(wache|renn|gang|taumel|st_)/.test(n) }; } nachbessern(CLIP); }

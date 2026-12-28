@@ -1,6 +1,6 @@
 // Kampftechnik: Haltungen aus Fußstand, Hüfte, Brust und Händen, je Körper mit Gelenkrechnung (IK) auf das Skelett gelegt.
 // Blick nach +z, links = +x, Meter bei 1,78 m Körpergröße. Winkel in Grad: gieren (+ = nach links), beugen (+ = nach vorn), neigen (+ = nach rechts)
-import { THREE, clamp, smooth } from './core.js?v=4';
+import { THREE, clamp, smooth } from './core.js?v=5';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), Q = () => new THREE.Quaternion(), D = Math.PI / 180, X = V(1), Y = V(0, 1), Zz = V(0, 0, 1), FPS = 60;
 const KN = ['Hips', 'Spine', 'Spine1', 'Spine2', 'Neck', 'Head', 'LeftShoulder', 'LeftArm', 'LeftForeArm', 'LeftHand', 'RightShoulder', 'RightArm', 'RightForeArm', 'RightHand', 'LeftUpLeg', 'LeftLeg', 'LeftFoot', 'LeftToeBase', 'RightUpLeg', 'RightLeg', 'RightFoot', 'RightToeBase'], MP = [-1, 0, 1, 2, 3, 4, 3, 6, 7, 8, 3, 10, 11, 12, 0, 14, 15, 16, 0, 18, 19, 20];
 /* ---- Haltungen: b Becken [x, y, z], bg/bb/bn Becken gieren/beugen/neigen, g/v/n Brust, kg/kv/kn Kopf, FL/FR Fuß [x, y, z, gieren, Ferse], KL/KR Knierichtung, HL/HR Faust, EL/ER Ellbogen, RL/RR Handrücken, sL/sR Fußstreckung, w Weg ---- */
