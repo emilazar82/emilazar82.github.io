@@ -1,5 +1,5 @@
 // Formen: Dichtefeld -> glattes Netz (surface nets), Spantenrümpfe, Kästen mit Fase
-import { THREE } from './core.js?v=5';
+import { THREE } from './core.js?v=6';
 export function netz(f, x0, y0, z0, x1, y1, z1, s) {
   const nx = Math.ceil((x1 - x0) / s) + 1, ny = Math.ceil((y1 - y0) / s) + 1, nz = Math.ceil((z1 - z0) / s) + 1, D = new Float32Array(nx * ny * nz), I = (i, j, k) => (k * ny + j) * nx + i; for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) D[I(i, j, k)] = f(x0 + i * s, y0 + j * s, z0 + k * s);
   const V = new Int32Array(nx * ny * nz).fill(-1), P = [], N = [], X = []; const E = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];

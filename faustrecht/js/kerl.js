@@ -1,8 +1,8 @@
 // Kämpfer: Aussehen, Bewegungsablauf mit weichen Übergängen, Physik beim Fallen
-import { THREE, G, clamp, lerp, smooth, hash } from './core.js?v=5';
-import { Mensch, CLIP, ladeBewegungen, ladeMensch } from './mensch.js?v=5';
-import { S } from './buehne.js?v=5';
-import { WAFFE } from './waffen.js?v=5';
+import { THREE, G, clamp, lerp, smooth, hash } from './core.js?v=6';
+import { Mensch, CLIP, ladeBewegungen, ladeMensch } from './mensch.js?v=6';
+import { S } from './buehne.js?v=6';
+import { WAFFE } from './waffen.js?v=6';
 await ladeBewegungen(); export { CLIP, ladeMensch };
 /* an = Angriffe [Technik, Schaden]; sp = Besonderheiten der Bosse [Art, Pause]; stark = darf Schwere werfen */
 export const TYP = {
