@@ -114,7 +114,7 @@ export default [
   "id": "dalias-erlebniswelt",
   "t": "Dalias Erlebniswelt",
   "art": "Rätsel-Jump-and-Run",
-  "satz": "Zehn Welten am Seil, im Ballon und auf dem Schlitten: Hilf den Tieren!",
+  "satz": "15 Welten am Seil, im Ballon, auf dem Delfin und in der Rakete: Hilf den Tieren!",
   "ton": "#0a4f7d",
   "akz": "#ffd23f",
   "at": "#2a1700",
