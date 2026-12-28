@@ -1,5 +1,5 @@
 // Die zehn Abschnitte: Schauplatz, Licht, Wetter, Gegnerwellen, Gefahren und Gegenstände
-import * as B from './welten.js';
+import * as B from './welten.js?v=4';
 const X = [-31, -21.5, -9, 3.5, 16, 27.5], w = (i, ...l) => ({ x: X[i], l });
 /* Welle: [Typ, Herkunft (1 rechts, -1 links, sonst Gasse), Waffe]. Ding: [Art, x, z, Inhalt]. liegt: [Waffe, x, z] */
 export const LEVEL = [

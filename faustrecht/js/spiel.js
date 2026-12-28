@@ -1,11 +1,11 @@
 // Faustrecht – Spielablauf: Held, Gegnerwellen, Treffer, Waffen, Gefahren, Anzeige und Steuerung
-import { THREE, G, clamp, lerp, smooth, hash } from './core.js';
-import { R, S, K, U, C, Licht, lampe, mob, $, zack, spr, neonlicht, bildD, LICHTER, schauplatz, lichtMit, L0, hemi } from './buehne.js';
-import { Ton } from './ton.js';
-import { Kerl, CLIP, ZUG, TYP, ladeMensch, entferne, zugZeiten } from './kerl.js';
-import { RAND, freiMensch } from './mensch.js';
-import { LEVEL } from './level.js';
-import { WAFFE, DINGE, GABE } from './waffen.js';
+import { THREE, G, clamp, lerp, smooth, hash } from './core.js?v=4';
+import { R, S, K, U, C, Licht, lampe, mob, $, zack, spr, neonlicht, bildD, LICHTER, schauplatz, lichtMit, L0, hemi } from './buehne.js?v=4';
+import { Ton } from './ton.js?v=4';
+import { Kerl, CLIP, ZUG, TYP, ladeMensch, entferne, zugZeiten } from './kerl.js?v=4';
+import { RAND, freiMensch } from './mensch.js?v=4';
+import { LEVEL } from './level.js?v=4';
+import { WAFFE, DINGE, GABE } from './waffen.js?v=4';
 const TOUCH = mob || 'ontouchstart' in window; document.body.classList.toggle('touch', TOUCH);
 const zufall = (a, b) => a + Math.random() * (b - a), eins = L => L[Math.floor(Math.random() * L.length)];
 let L = LEVEL[0], WELLEN = L.wellen, ZMIN = L.zmin, ZMAX = L.zmax; const XMIN = -38, XMAX = 33.5;
@@ -104,7 +104,7 @@ function fallen(k, dt) { /* wer oben ist und nicht springt oder fliegt, fällt i
 /* ---- Gegner ---- */
 const HART = { hieb: 1, hieb2: 1 };
 /** niemand bleibt außerhalb der Reichweite des Helden */
-function rand(k, dt) { if (k.ein || Z.sperre === null) return; const l = Z.sperre - 4.7, r = Z.sperre + 4.7; if (k.x < l) k.x = Math.min(l, k.x + 4 * dt); if (k.x > r) k.x = Math.max(r, k.x - 4 * dt); }
+function rand(k, dt) { if (k.ein) return; k.z = clamp(k.z, ZMIN, ZMAX); if (Z.sperre === null) return; const l = Z.sperre - 4.7, r = Z.sperre + 4.7; if (k.x < l) k.x = Math.min(l, k.x + 4 * dt); if (k.x > r) k.x = Math.max(r, k.x - 4 * dt); }
 function feindZug(k, n, dmg) { k.zug_d = dmg * (1 + (k.T.boss ? 0 : .02 * Z.lv)); k.schlag(n, k.typ === 'punk' || k.typ === 'katze' ? .92 : .82); Ton.zisch(.75); }
 /** Besonderheiten der Bosse */
 function besonders(k, dx, dz) { for (const s of k.T.sp || []) { const [a, cd] = s; k.spz = k.spz || {}; if (a === 'ruf') { if (k.hp < k.hmax * .55 && !k.ruft) { k.ruft = 1; gross('VERSTÄRKUNG!'); s.slice(2).forEach((t, i) => dazu(t, i % 2 ? 1 : -1)); } continue; } k.spz[a] = k.spz[a] ?? cd * .6; if (k.spz[a] > 0 || k.cd > .35) continue;
@@ -119,7 +119,7 @@ function feind(k, dt) { k.t += dt; k.un = Math.max(0, k.un - dt); if (k.zu === '
   if (k.zu === 'ramm') { if (k.t < .65) { k.z += clamp(k.rz - k.z, -2 * dt, 2 * dt); return; } k.tempo = 7.4; k.x += k.dir * k.tempo * dt; if (!k.traf.has(H) && Math.abs(H.x - k.x) < .75 && Math.abs(H.z - k.z) < .6 && H.y < .9 && treffer(H, k, 15, 'um', k.dir, 1.2)) k.traf.add(H); for (const d of DING) if (!d.weg && !d.hand && Math.abs(d.x - k.x) < .7 && Math.abs(d.z - k.z) < .5) brich(d, true); const g = Z.sperre ?? C.x; if (k.t > 1.7 || (k.x - g) * k.dir > 4.4) { k.tempo = 0; k.setz('hart', 'taumel'); k.cs = 1; k.tmax = 1.1; k.fest = 0; k.cd = .8; } return; }
   if (k.zu === 'luft') { k.vy -= 14 * dt; k.y += k.vy * dt; k.x += k.vx * dt; k.z = clamp(k.z + k.vz * dt, ZMIN, ZMAX); if (k.y <= 0 && k.vy < 0) { k.y = 0; k.setz('frei'); k.cd = .7; G.wack = .12; spr.neu(k.x, .05, k.z, 50, 2); Ton.krach(); if (Math.hypot(H.x - k.x, (H.z - k.z) * 1.2) < 1.15 && H.y < .3) treffer(H, k, 14, 'um', Math.sign(H.x - k.x) || 1, .9); } return; }
   if (k.zu !== 'frei') { k.tempo = 0; rand(k, dt); return; } k.cd -= dt; const dx = H.x - k.x, dz = H.z - k.z; if (k.ein) { k.dir = Math.sign(k.ein[0] - k.x) || 1; const e = Math.hypot(k.ein[0] - k.x, k.ein[1] - k.z); k.tempo = k.T.v * 1.35; k.x += (k.ein[0] - k.x) / e * k.tempo * dt; k.z += (k.ein[1] - k.z) / e * k.tempo * dt; if (e < .25) k.ein = null; return; }
-  k.dir = Math.sign(dx) || k.dir; const wa = k.waffe && WAFFE[k.waffe], kann = Z.ph === 'spiel' && !['flug', 'liegt', 'auf'].includes(H.zu) && H.un <= 0; if (kann && k.T.sp && besonders(k, dx, dz)) return; const dran = k.cd <= 0 && (k.token || FEIND.filter(g => g.da && g.token).length < (Z.welle < 2 && !Z.lv ? 1 : 2)) && kann; k.token = dran;
+  k.dir = Math.sign(dx) || k.dir; k.nahe = Math.abs(dx) < (k.nahe ? 2.3 : 1.9) && Math.abs(dz) < 1.2; const wa = k.waffe && WAFFE[k.waffe], kann = Z.ph === 'spiel' && !['flug', 'liegt', 'auf'].includes(H.zu) && H.un <= 0; if (kann && k.T.sp && besonders(k, dx, dz)) return; const dran = k.cd <= 0 && (k.token || FEIND.filter(g => g.da && g.token).length < (Z.welle < 2 && !Z.lv ? 1 : 2)) && kann; k.token = dran;
   // Werfer halten Abstand und werfen
   if (wa && (wa.nur || wa.wurf) && !k.T.boss && kann && k.cd <= 0 && Math.abs(dz) < .4 && Math.abs(dx) > 2 && Math.abs(dx) < 5.5 && (k.waffe !== 'messer' || Math.random() < .35)) { k.schlag('wurf', .8); return; }
   // unbewaffnet: heben auf, was herumliegt

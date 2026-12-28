@@ -1,7 +1,7 @@
 // Waffen und Wurfsachen: Griff im Ursprung, Schaft nach +z
-import { THREE } from './core.js';
-import { pbr, U } from './licht.js';
-import { bund, M, kiste } from './form.js';
+import { THREE } from './core.js?v=4';
+import { pbr, U } from './licht.js?v=4';
+import { bund, M, kiste } from './form.js?v=4';
 const Z = (r, r2, l, n = 12, z = 0) => new THREE.CylinderGeometry(r2, r, l, n).rotateX(Math.PI / 2).translate(0, 0, z + l / 2), K = (r, z, sx = 1, sy = 1, sz = 1) => new THREE.SphereGeometry(r, 12, 9).scale(sx, sy, sz).translate(0, 0, z), B = (w, h, l, z = 0) => new THREE.BoxGeometry(w, h, l).translate(0, 0, z + l / 2);
 const holz = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .55 }), met = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .28, metalness: .75 }), glas = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .08, metalness: .1 }), matt = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .8 });
 const teil = (m, L) => { const g = bund(L.map(([a, f, mm]) => [a, mm || null, f])); return () => new THREE.Mesh(g, m); };

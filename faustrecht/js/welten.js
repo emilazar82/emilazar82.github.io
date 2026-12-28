@@ -1,8 +1,8 @@
 // Schauplätze 2 bis 10. Jeder Bau legt Kulisse, Lichter und bewegte Teile an und gibt eine tu-Funktion für den Ablauf zurück.
-import { THREE, G, hash, clamp, lerp, smooth, fb } from './core.js';
-import { pbr, lampe, U } from './licht.js';
-import { rumpf } from './form.js';
-import { W, LICHTER, NEON, DAMPF, FZ_, abschluss, strasseBauen } from './strasse.js';
+import { THREE, G, hash, clamp, lerp, smooth, fb } from './core.js?v=4';
+import { pbr, lampe, U } from './licht.js?v=4';
+import { rumpf } from './form.js?v=4';
+import { W, LICHTER, NEON, DAMPF, FZ_, abschluss, strasseBauen } from './strasse.js?v=4';
 const { add, B, Z, box, rohr, rohrX, cv, neon, raum, scheibe, haus, plakat, tag, laterne, kegel, bund, M } = W, F = f => new THREE.Color(f), PI = Math.PI;
 const leucht = (f, k, o = {}) => lampe(new THREE.MeshBasicMaterial({ color: f, toneMapped: false, ...o }), k), bild = (t, k = 1, o = {}) => lampe(new THREE.MeshBasicMaterial({ map: t, toneMapped: false, ...o }), k);
 const setz = (g, m, x, y, z, rx = 0, ry = 0, rz = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.rotation.set(rx, ry, rz); W.S.add(o); return o; }, P = (w, h) => new THREE.PlaneGeometry(w, h);

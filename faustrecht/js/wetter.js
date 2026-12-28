@@ -1,6 +1,6 @@
 // Wetter: Regen, Schnee, Glut, Staub – ein Schwarm Teilchen, der mit der Kamera wandert. Dazu Blitze.
-import { THREE, hash } from './core.js';
-import { U } from './licht.js';
+import { THREE, hash } from './core.js?v=4';
+import { U } from './licht.js?v=4';
 /* Art: [Streifen?, Fall, Wind, Breite, Länge, Farbe, Taumeln, Anteil, additiv] */
 const ART = { regen: [1, 9.5, .9, .0035, .30, [.62, .70, .95], 0, 1], sturm: [1, 12, 5.5, .0038, .36, [.60, .70, .92], 0, 1], schnee: [0, 1.15, .35, .021, .021, [.80, .84, .95], .5, .55], blizzard: [0, 2.6, 8.5, .024, .024, [.72, .78, .92], .7, 1], glut: [0, -.75, .35, .012, .012, [3.2, .95, .16], .5, .22], staub: [0, .10, .55, .012, .012, [.95, .62, .30], .5, .35] };
 export function wetterBauen(S, mob) { const n = mob ? 1300 : 2600, g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.instanceCount = n; const a = new Float32Array(n * 4); for (let i = 0; i < n; i++) { a[i * 4] = hash(i, 1) * 26; a[i * 4 + 1] = hash(i, 2) * 9; a[i * 4 + 2] = -7 + hash(i, 3) * 13.2; a[i * 4 + 3] = hash(i, 4); } g.setAttribute('a', new THREE.InstancedBufferAttribute(a, 4));
