@@ -1,8 +1,8 @@
 // Kämpfer: Aussehen, Bewegungsablauf mit weichen Übergängen, Physik beim Fallen
-import { THREE, G, clamp, lerp, smooth, hash } from './core.js?v=7';
-import { Mensch, CLIP, ladeBewegungen, ladeMensch } from './mensch.js?v=7';
-import { S } from './buehne.js?v=7';
-import { WAFFE } from './waffen.js?v=7';
+import { THREE, G, clamp, lerp, smooth, hash } from './core.js?v=8';
+import { Mensch, CLIP, ladeBewegungen, ladeMensch } from './mensch.js?v=8';
+import { S } from './buehne.js?v=8';
+import { WAFFE } from './waffen.js?v=8';
 await ladeBewegungen(); export { CLIP, ladeMensch };
 /* an = Angriffe [Technik, Schaden]; sp = Besonderheiten der Bosse [Art, Pause]; stark = darf Schwere werfen */
 export const TYP = {
@@ -32,10 +32,8 @@ const dk = (c, r = .6, m = 0) => new THREE.MeshStandardMaterial({ color: c, roug
 /** Anbauteil in Ruhehaltung ausgerichtet an einen Knochen hängen (x zur Seite, y hoch, z nach vorn) */
 function an(f, bone, g, m, x, y, z, rx = 0, ry = 0, rz = 0) { const k = f.kn[bone], i = f.d.bones.findIndex(o => o.n === bone), o = new THREE.Group(), e = new THREE.Mesh(g, m); o.quaternion.copy(f.d.R[i]).invert(); k.add(o); e.position.set(x, y, z); e.rotation.set(rx, ry, rz); e.castShadow = true; o.add(e); return e; }
 const weg = (L, t, r = 30) => { const f = clamp(t * r, 0, L.length - 1), i = Math.floor(f), j = Math.min(i + 1, L.length - 1); return L[i] + (L[j] - L[i]) * (f - i); }, qe = new THREE.Quaternion(), qp = new THREE.Quaternion(), qw = new THREE.Quaternion(), ACH = new THREE.Vector3(0, 0, 1);
-export class Kerl {
-  /** Knochen um die Blickachse der Kamera kippen: positiv = nach rechts */
-  kipp(n, w) { const k = this.f.kn[n]; k.parent.getWorldQuaternion(qp); qw.setFromAxisAngle(ACH, -w); k.quaternion.premultiply(qp).premultiply(qw).premultiply(qp.invert()); k.updateMatrixWorld(true); }
-  constructor(typ) { this.T = TYP[typ]; this.typ = typ; const f = this.f = new Mensch(S, typ, typ === 'boss' ? .62 : .85), d = f.d, kopf = d.P[5], ks = (d.y0 + d.h - kopf.y);
+/** Mützen, Helme, Bärte und Ketten an die Figur hängen */
+export function schmuck(f, typ) { const d = f.d, kopf = d.P[5], ks = (d.y0 + d.h - kopf.y);
     if (typ === 'punk') { const ik = dk(0xc21a6a, .45); for (let i = 0; i < 11; i++) { const w = -.75 + i * .22, r = ks * .52; an(f, 'Head', new THREE.ConeGeometry(.026, .17, 5).scale(.55, 1, 1), ik, 0, ks * .46 + Math.cos(w) * (r + .05), -.005 - Math.sin(w) * (r + .055), -w); } }
     if (typ === 'hein') { const wo = dk(0x1c2a4a, .9); an(f, 'Head', new THREE.SphereGeometry(ks * .50, 22, 14, 0, 6.3, 0, 1.6).scale(.87, 1.16, 1.07), wo, 0, ks * .56, .016, -.12); an(f, 'Head', new THREE.TorusGeometry(ks * .49, .017, 8, 26).rotateX(Math.PI / 2).scale(.88, 2.3, 1.085), wo, 0, ks * .585, .016, -.12); }
     if (typ === 'boss') { const gl = dk(0xd8a83a, .25, .9); an(f, 'Spine2', new THREE.TorusGeometry(.045, .010, 8, 22), gl, -.115, .075, .235, -.2); an(f, 'Spine2', new THREE.CylinderGeometry(.008, .008, .12, 8), gl, -.115, .02, .245, -.2); an(f, 'Spine2', new THREE.TorusGeometry(.045, .009, 6, 16, Math.PI).rotateZ(Math.PI), gl, -.115, .005, .245, -.2); }
@@ -44,6 +42,12 @@ export class Kerl {
     if (typ === 'kalle' || typ === 'giesser') { const m = dk(typ === 'kalle' ? 0xf0b81c : 0xc8ccd0, .35, typ === 'kalle' ? 0 : .6); an(f, 'Head', new THREE.SphereGeometry(ks * .60, 24, 12, 0, 6.3, 0, 1.5).scale(.88, .95, 1.08), m, 0, ks * .60, .008, -.08); an(f, 'Head', new THREE.CylinderGeometry(ks * .64, ks * .66, .012, 26).scale(.9, 1, 1.14), m, 0, ks * .62, .018, .02); if (typ === 'giesser') an(f, 'Head', new THREE.CylinderGeometry(ks * .60, ks * .60, ks * .34, 22, 1, true, -1.1, 2.2).scale(.9, 1, 1.1), new THREE.MeshStandardMaterial({ color: 0x3a1806, roughness: .1, metalness: .6, transparent: true, opacity: .75, side: THREE.DoubleSide }), 0, ks * .50, .02); }
     if (typ === 'otto') { const m = dk(0x3a2a1c, .7), g = dk(0x204a3a, .1, .5); an(f, 'Head', new THREE.TorusGeometry(ks * .53, .010, 6, 24).rotateX(Math.PI / 2).scale(.92, 1.6, 1.08), m, 0, ks * .72, .004, -.10); for (const q of [-1, 1]) { an(f, 'Head', new THREE.CylinderGeometry(.034, .036, .03, 16).rotateX(Math.PI / 2), m, q * .042, ks * .74, ks * .56, -.2); an(f, 'Head', new THREE.CylinderGeometry(.027, .027, .034, 16).rotateX(Math.PI / 2), g, q * .042, ks * .74, ks * .565, -.2); } }
     if (typ === 'zwilling') { const m = dk(0x1a1e26, .9); an(f, 'Head', new THREE.SphereGeometry(ks * .55, 22, 14, 0, 6.3, 0, 1.55).scale(.88, 1.08, 1.06), m, 0, ks * .60, .006, -.12); }
+}
+export class Kerl {
+  /** Knochen um die Blickachse der Kamera kippen: positiv = nach rechts */
+  kipp(n, w) { const k = this.f.kn[n]; k.parent.getWorldQuaternion(qp); qw.setFromAxisAngle(ACH, -w); k.quaternion.premultiply(qp).premultiply(qw).premultiply(qp.invert()); k.updateMatrixWorld(true); }
+  constructor(typ) { this.T = TYP[typ]; this.typ = typ; const f = this.f = new Mensch(S, typ, typ === 'boss' ? .62 : .85);
+    schmuck(f, typ);
     this.wt = {};
     const b = f.bones; this.q0 = b.map(k => k.quaternion.clone()); this.qo = b.map(k => k.quaternion.clone()); this.po = new THREE.Vector3(); this.p0 = b[0].position.clone(); this.eig = Math.random(); this.fx = this.fv = this.fk = this.fkv = 0; this.ub = 0; this.aus(); }
   /** Waffe in die rechte Hand geben; null = leer */

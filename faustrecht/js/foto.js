@@ -1,6 +1,6 @@
 // Fotografierte Oberflächen, gescannte Modelle, Fotohimmel und Umgebungslicht (alles CC0, siehe QUELLEN.md)
-import { THREE, G, hash } from './core.js?v=7';
-import { U, lampe, HILF } from './licht.js?v=7';
+import { THREE, G, hash } from './core.js?v=8';
+import { U, lampe, HILF } from './licht.js?v=8';
 const TL = new THREE.TextureLoader(), T = new Map(), MO = new Map(); let INFO = null, GRUND = new Set();
 const lade = (u, srgb, wh = true) => { if (!T.has(u)) T.set(u, new Promise(ok => TL.load(u, t => { if (srgb) t.colorSpace = THREE.SRGBColorSpace; if (wh) t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 6; t.userData = { u }; ok(t); }, undefined, () => { T.delete(u); ok(null); })).then(t => (T.get(u) && (T.get(u).t = t), t))); return T.get(u); };
 export const tex = u => T.get(u)?.t || null;

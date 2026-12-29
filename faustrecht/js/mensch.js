@@ -1,6 +1,6 @@
 // Menschen: Körper aus MakeHuman/HumanForge (CC0), Bewegungen als körperunabhängige Drehungen, je Figur auf ihr Skelett gerechnet
-import { THREE, G } from './core.js?v=7';
-import { techniken, nachbessern } from './posen.js?v=7';
+import { THREE, G } from './core.js?v=8';
+import { techniken, nachbessern } from './posen.js?v=8';
 export const RAND = { l: new THREE.Color(1.5, .25, .8), r: new THREE.Color(.2, .55, 1.5) }, CLIP = {}; const NB = 22, DAT = {}, TEX = {};
 const roh = s => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; };
 export async function ladeBewegungen() { const d = await fetch('fig/bew.json').then(r => r.json()); for (const n in d.clips) { const c = d.clips[n]; CLIP[n] = { ...c, q: new Int16Array(roh(c.q)), p: new Int16Array(roh(c.p)), loop: /^(wache|renn|gang|taumel|st_)/.test(n) }; } nachbessern(CLIP); }
@@ -13,7 +13,8 @@ export async function ladeMensch(id) { if (DAT[id]) return DAT[id]; const d = aw
   for (const [s, z] of [['Left', V(1, 0, 0)], ['Right', V(-1, 0, 0)]]) { T[ix(s + 'Arm')] = sw(s + 'Arm', s + 'ForeArm', z); T[ix(s + 'ForeArm')] = sw(s + 'ForeArm', s + 'Hand', z); T[ix(s + 'Hand')] = T[ix(s + 'ForeArm')].clone(); const u = V(0, -1, 0); T[ix(s + 'UpLeg')] = sw(s + 'UpLeg', s + 'Leg', u); T[ix(s + 'Leg')] = sw(s + 'Leg', s + 'Foot', u); }
   const X = T.map((t, i) => t.clone().multiply(R[i])); d.vor = X.map((x, i) => d.bones[i].p < 0 ? Q() : X[d.bones[i].p].clone().invert()); d.nach = X; d.P = P; d.R = R; d.W = W; d.bein = P[0].y - P[ix('LeftFoot')].y;
   d.kh = P[ix('LeftFoot')].y - d.y0; d.off = P.map((p, i) => d.bones[i].p < 0 ? V() : p.clone().sub(P[d.bones[i].p]).applyQuaternion(T[d.bones[i].p])); d.sh = P[ix('LeftArm')].y - d.y0; d.cl = techniken(d, id.split('_')[0]); for (const n in d.cl) if (!CLIP[n] || !CLIP[n].eigen) CLIP[n] = d.cl[n]; return DAT[id] = d; }
-function stoff(t, hell) { const k = t.k, m = new THREE.MeshStandardMaterial({ map: t.tx, color: t.tx && !t.al ? 0xffffff : t.col, roughness: { body: .52, eyes: .2, hair: .5, clothes: .78, shoes: .42, fedora: .8, eyebrows: .8 }[k], metalness: 0, envMapIntensity: k === 'shoes' ? 1.6 : 1.1 }); m.color.multiplyScalar(hell); if (k === 'eyes') m.alphaTest = .5; if (k === 'hair' || k === 'eyebrows') { m.alphaTest = k === 'hair' ? .42 : .3; m.side = THREE.DoubleSide; } if (k === 'clothes') m.side = THREE.DoubleSide;
+export const figur = id => DAT[id];
+export function stoff(t, hell) { const k = t.k, m = new THREE.MeshStandardMaterial({ map: t.tx, color: t.tx && !t.al ? 0xffffff : t.col, roughness: { body: .52, eyes: .2, hair: .5, clothes: .78, shoes: .42, fedora: .8, eyebrows: .8 }[k], metalness: 0, envMapIntensity: k === 'shoes' ? 1.6 : 1.1 }); m.color.multiplyScalar(hell); if (k === 'eyes') m.alphaTest = .5; if (k === 'hair' || k === 'eyebrows') { m.alphaTest = k === 'hair' ? .42 : .3; m.side = THREE.DoubleSide; } if (k === 'clothes') m.side = THREE.DoubleSide;
   if (k !== 'eyes' && k !== 'eyebrows') { m.onBeforeCompile = sh => { sh.uniforms.uRL = { value: RAND.l }; sh.uniforms.uRR = { value: RAND.r }; sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uRL, uRR;').replace('#include <emissivemap_fragment>', '{ vec3 nn = normalize(normal), vv = normalize(vViewPosition); float rm = pow(1. - clamp(dot(nn, vv), 0., 1.), 2.8); totalEmissiveRadiance += rm * (mix(uRL, uRR, smoothstep(-.5, .5, nn.x)) * (.3 + .7 * abs(nn.x)) + vec3(1.,.62,.35) * max(nn.y, 0.) * .3) * .55; }'); }; m.customProgramCacheKey = () => 'mensch'; } return m; }
 const qa = Q(), qb = Q(), qc = Q(), qd = Q(), pa = V(), pb = V();
 export class Mensch {

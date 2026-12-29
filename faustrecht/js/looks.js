@@ -1,6 +1,6 @@
 // Aussehen je Level: welche fotografierte Oberfläche wohin gehört, Himmel, Umgebungslicht, Nebel, benötigte Modelle
 // m: Fläche -> [Material, Kachelgröße m, Anteil eigener Farbe, { ro, me, no, he, dreh, sp }]
-import { BAU, FAB } from './bau.js?v=7';
+import { BAU, FAB } from './bau.js?v=8';
 const L = { me: .45, ro: .95 }, STADT = [...BAU, ...FAB, 'klima', 'klima_alt', 'rohr_g'];
 export const LOOKS = [
   { m: { asphalt: ['asphalt', 3.2, .25, { he: .9 }], gehweg: ['gehweg', 1.7, .1, { he: .8 }], mauer: ['ziegel2', 2.2, .45], putz: ['putz', 2.6, .75], stein: ['betonhell', 2.4, .55], teer: ['teer', 2, .5], metall: ['lack', 1.6, 1, L], holz: ['holz', 1.1, .7], stoff: ['stoff', .5, 1], fliese: ['kacheln', 1.1, .5, { ro: .6 }] },
