@@ -1,10 +1,10 @@
 // Schauplätze 2 bis 10. Jeder Bau legt Kulisse, Lichter und bewegte Teile an und gibt eine tu-Funktion für den Ablauf zurück.
-import { THREE, G, hash, clamp, lerp, smooth, fb } from './core.js?v=8';
-import { pbr, lampe, U } from './licht.js?v=8';
-import { rumpf, kiste } from './form.js?v=8';
-import { mod, turm, fenster, tex, modell, stoff, tanneStoff, tanneTafel } from './foto.js?v=8';
-import { haus3, wand } from './bau.js?v=8';
-import { W, LICHTER, NEON, DAMPF, FZ_, abschluss, strasseBauen } from './strasse.js?v=8';
+import { THREE, G, hash, clamp, lerp, smooth, fb } from './core.js?v=10';
+import { pbr, lampe, U } from './licht.js?v=10';
+import { rumpf, kiste } from './form.js?v=10';
+import { mod, turm, fenster, tex, modell, stoff, tanneStoff, tanneTafel } from './foto.js?v=10';
+import { haus3, wand } from './bau.js?v=10';
+import { W, LICHTER, NEON, DAMPF, FZ_, abschluss, strasseBauen } from './strasse.js?v=10';
 const { add, B, Z, box, rohr, rohrX, cv, neon, raum, scheibe, haus, plakat, tag, laterne, kegel, bund, M } = W, F = f => new THREE.Color(f), PI = Math.PI;
 const leucht = (f, k, o = {}) => lampe(new THREE.MeshBasicMaterial({ color: f, toneMapped: false, ...o }), k), bild = (t, k = 1, o = {}) => lampe(new THREE.MeshBasicMaterial({ map: t, toneMapped: false, ...o }), k);
 const setz = (g, m, x, y, z, rx = 0, ry = 0, rz = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.rotation.set(rx, ry, rz); W.S.add(o); return o; }, P = (w, h) => new THREE.PlaneGeometry(w, h);
@@ -168,3 +168,4 @@ export function mole() { boden('platte', 0x5e5e60, 130, 14.4, 3); box('naturstei
   for (const [x, z, s] of [[-26, -26, 1], [8, -44, 1.6]]) { const g = new THREE.Group(); g.add(new THREE.Mesh(bund([[rumpf([[-4, .3, 0, 1.6], [-2.6, 1.3, -.7, 1.4], [2.4, 1.4, -.7, 1.3], [4.4, .1, .4, 2.0]], 12, 40), null, 0x2a4a5a], [B(2, 1.5, 1.7), M(-1, 1.95, 0), 0xc8c2b4], [B(2.3, .10, 2.0), M(-1, 2.74, 0), 0x3a4a54], [B(1.7, .42, .03), M(-1, 2.28, .87), 0x10161c], [Z(.07, 5, 8), M(.8, 3.6, 0), 0x6a5038], [Z(.04, 3.2, 6), M(1.9, 3.4, 0, 0, 0, 1.0), 0x6a5038], [B(8.2, .10, .04), M(-.1, 1.34, 1.36), 0xd8d0c0], ...[0, 1, 2, 3, 4, 5, 6].map(k => [Z(.025, .5, 6), M(-2.8 + k * .85, 1.6, 1.32), 0xb8b0a0]), [Z(.02, 5.0, 5), M(2.4, 3.6, 0, 0, 0, .85), 0x1a1a1a], [Z(.02, 5.0, 5), M(-1.2, 4.2, 0, 0, 0, -.95), 0x1a1a1a]]), pbr(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .6 }), 'farbe'))); const l = new THREE.Mesh(new THREE.SphereGeometry(.16, 8, 6), leucht(0xffd080, 7)); l.position.set(-1, 3.1, .9); g.add(l); g.position.set(x, -.4, z); g.scale.setScalar(s); g.userData.b = x; W.S.add(g); BO.push(g); } 
   let zt = 0; const bo = BO.splice(0); abschluss(); return { wind: 1, tu(dt) { zt += dt; st.rotation.y = zt * .85; const a = (zt * .85) % (PI * 2), v = Math.pow(Math.max(0, Math.sin(a + PI * .5)), 1), k = Math.max(Math.pow(Math.max(0, -Math.sin(a)), 14), Math.pow(Math.max(0, Math.sin(a)), 14)); sl.s = 0; bo.forEach((g, i) => { g.rotation.z = Math.sin(zt * .9 + i) * .14; g.rotation.x = Math.sin(zt * 1.2 + i * 2) * .1; g.position.y = -.4 + Math.sin(zt * 1.3 + i) * .7; }); G.strahl = k; } }; }
 const BO = []; export { strasseBauen };
+export { giebel, glutM, leucht };

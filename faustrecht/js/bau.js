@@ -1,6 +1,6 @@
 // Häuser aus dem Fassadenbaukasten: Felder von 3 m, Geschosse von 3 m, mit Sims, Krone, Seitenwänden und Zimmerlicht
-import { hash } from './core.js?v=8';
-import { mod, fenster } from './foto.js?v=8';
+import { hash } from './core.js?v=10';
+import { mod, fenster } from './foto.js?v=10';
 const FM = { a: [[-1.5, 1.05, 1.95, 1.45]], b: [[-1.5, 2.1, 1.95, 1.45]], c: [[-2.13, .9, 1.95, 1.45], [-.87, .9, 1.95, 1.45]], t: [[-1.5, 2.6, 2.6, 1.6]] };
 /** eine Wand: rechte Kante x1, Breite w, n Felder, st Geschosse ab y0, Vorderseite z. art 'apt' (Putz) oder 'fab' (Ziegel) */
 export function wand(x1, z, w, n, y0, st, o = {}) { const { art = 'apt', typ = 'a', an = .4, f = 0xffffff, ry = 0, s = 1, erd = 1, krone = 1, hell = 1, sims = 1 } = o, b = w / n, k = b / 3, c = Math.cos(ry), si = Math.sin(ry), ort = (lx, lz) => [x1 + lx * c + lz * si, z - lx * si + lz * c];

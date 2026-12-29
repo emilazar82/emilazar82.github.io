@@ -1,8 +1,8 @@
 // Reiter für die Verfolgungsjagd: dieselben Körper wie beim Prügeln, Arme und Beine werden je Bild auf Lenker und Rasten gerechnet,
 // Schläge und Tritte führen Hand und Fuß zum Gegner.
-import { THREE } from './core.js?v=8';
-import { figur, stoff } from './mensch.js?v=8';
-import { schmuck } from './kerl.js?v=8';
+import { THREE } from './core.js?v=10';
+import { figur, stoff } from './mensch.js?v=10';
+import { schmuck } from './kerl.js?v=10';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), Q = () => new THREE.Quaternion(), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t;
 /* ---- Helm: Schale, Visier, Kinnteil, Streifen ---- */
 let helmG = null; function helmGeo() { if (helmG) return helmG; const kugel = (r, p0, p1, t0, t1, a = 28, b = 18) => new THREE.SphereGeometry(r, a, b, p0, p1, t0, t1), f = (g, w = 1) => { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { let x = p.getX(i), y = p.getY(i), z = p.getZ(i); const u = Math.max(0, -y - .02); z += u * .35 * Math.sign(z) * (z > 0 ? 1 : .3); x *= .88 + .02 * w; z *= 1.08; p.setXYZ(i, x, y * (y > 0 ? .98 : 1.02), z); } g.computeVertexNormals(); return g; };
