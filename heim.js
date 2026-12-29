@@ -1,0 +1,18 @@
+// Weg zurück in die Spielhalle. Erscheint nur, wenn die Halle als App auf dem Home-Bildschirm läuft (dort fehlt der Zurück-Knopf des Browsers).
+// Der Knopf steht im Startmenü und in der Pause jedes Spiels, nie über dem laufenden Spiel.
+(() => {
+  const app = navigator.standalone === true || ['standalone', 'fullscreen'].some(m => matchMedia(`(display-mode:${m})`).matches && !document.fullscreenElement); let halle = null; try { halle = sessionStorage.getItem('halle'); } catch (_) { }
+  if (!app || !halle) return;
+  const id = location.pathname.split('/')[1], S = 'top:10px;left:10px', W = {
+    'akte-meridian': { vor: '[aria-label="Einstellungen"]' }, 'bibi-und-das-1x1': { sicht: '#start', ecke: 'bottom:12px;left:12px' }, 'dalias-erlebniswelt': { sicht: '#start', ecke: S }, faustrecht: { sicht: '#menu', ecke: S },
+    'food-truck-rush': { sicht: '#menu', ecke: 'top:12px;right:12px' }, mueckenalarm: { reihe: '#menu .row', klasse: 'opt' }, tiefflug: { reihe: '#menu .row', klasse: 'opt' }, myhood: { sicht: '#menu', ecke: S }, 'tehran-1405': { sicht: '#menu', ecke: S },
+    'raupe-auf-der-flucht': { sicht: '#start', ecke: 'top:82px;right:20px' }, 'taxi-imperium': { sicht: '#start', ecke: 'bottom:12px;left:12px' }, 'year-one': { sicht: '#intro,#ov', ecke: S }, 'motorrad-pruegelrennen': { reihe: '#menu .re', erst: '#geld', klasse: 'matt', stil: 'padding:.25em .8em!important;font-size:calc(var(--u)*4)!important;align-self:flex-end' } }[id] || { sicht: 'body', ecke: S };
+  const HAUS = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6"/></svg>';
+  const zurueck = e => { e.preventDefault(); e.stopPropagation(); try { sessionStorage.setItem('heim', id); } catch (_) { } location.href = halle + '#' + id; };
+  const bau = () => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Zur Spielhalle'); b.addEventListener('click', zurueck); for (const t of ['pointerdown', 'touchstart', 'mousedown']) b.addEventListener(t, e => e.stopPropagation(), { passive: true });
+    if (W.reihe) { const r = document.querySelector(W.reihe); if (!r) return; b.className = W.klasse; b.textContent = 'Zur Spielhalle'; if (W.stil) b.style.cssText = W.stil.replace(/!important/g, ' !important'); r.insertBefore(b, W.erst ? r.querySelector(W.erst) : null); return; }
+    if (W.vor) { const setz = () => { const v = document.querySelector(W.vor); if (!v) return false; if (!b.isConnected) { b.className = v.className; b.innerHTML = HAUS.replace(/width="24" height="24"/, 'width="20" height="20"'); v.parentNode.insertBefore(b, v); } return true; }; setz(); setInterval(setz, 800); return; }
+    b.innerHTML = HAUS; b.style.cssText = 'position:fixed;z-index:2147483000;display:none;place-items:center;width:46px;height:46px;padding:0;margin:0;border:2px solid #ffffff70;border-radius:50%;background:#0a1420d9;color:#fff;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent'; for (const x of W.ecke.split(';')) { const [k, v] = x.split(':'); b.style[k] = `calc(${v} + env(safe-area-inset-${k},0px))`; } document.body.append(b);
+    const zu = e => e && !e.hidden && !e.classList.contains('hide') && !e.classList.contains('out') && (e === document.body || (e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && +getComputedStyle(e).opacity > .3)), pruef = () => { b.style.display = [...document.querySelectorAll(W.sicht)].some(zu) ? 'grid' : 'none'; }; pruef(); setInterval(pruef, 350); };
+  document.readyState === 'loading' ? addEventListener('DOMContentLoaded', bau) : bau();
+})();

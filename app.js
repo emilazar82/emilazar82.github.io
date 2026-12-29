@@ -1,0 +1,11 @@
+// Halle und Regal als App: Spiele im selben Fenster öffnen, Rückweg merken, Hinweis zum Einrichten
+export const alsApp = navigator.standalone === true || ['standalone', 'fullscreen'].some(m => matchMedia(`(display-mode:${m})`).matches && !document.fullscreenElement);
+const hol = (s, k) => { try { return s.getItem(k); } catch (_) { return null; } }, leg = (s, k, v) => { try { v === null ? s.removeItem(k) : s.setItem(k, v); } catch (_) { } };
+/** Spiel, aus dem man gerade zurückkommt: gilt einmal, dann ist es verbraucht */
+export const heim = (() => { if (!alsApp) return null; const h = hol(sessionStorage, 'heim'); leg(sessionStorage, 'heim', null); leg(sessionStorage, 'halle', location.pathname.startsWith('/regal') ? '/regal/' : '/'); return h; })();
+if (alsApp) addEventListener('click', e => { const a = e.target.closest?.('a[href]'); if (a && a.origin === location.origin) a.removeAttribute('target'); }, true);
+/** schmaler Hinweis am Handy: im Browser zum Einrichten, in der frischen App zum Mitnehmen der Spielstände */
+export function hinweis(oben) { const handy = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform)), k = alsApp ? 'hinweis-stand' : 'hinweis-app'; if (!handy || hol(localStorage, k)) return;
+  const d = document.createElement('div'); d.setAttribute('role', 'note'); d.style.cssText = `position:fixed;z-index:9;left:50%;transform:translateX(-50%);top:calc(${oben}px + env(safe-area-inset-top,0px));width:max-content;max-width:calc(100vw - 24px);display:flex;align-items:center;gap:4px;padding-left:16px;border-radius:6px;background:#ffd23f;color:#2a1700;font:650 16px/1.25 Rethink,system-ui,sans-serif;box-shadow:0 4px 18px #0008`;
+  d.innerHTML = `<a href="/app/" style="color:inherit;padding:11px 0;text-decoration:underline;text-underline-offset:3px">${alsApp ? 'Spielstände mitnehmen' : 'Ohne Adressleiste spielen: so geht es'}</a><button type="button" aria-label="Hinweis schließen" style="all:unset;cursor:pointer;width:46px;height:46px;display:grid;place-items:center;font-size:24px;line-height:1">×</button>`;
+  d.querySelector('button').onclick = () => { leg(localStorage, k, '1'); d.remove(); }; document.body.append(d); }

@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "Emils Spielhalle",
+  "short_name": "Spielhalle",
+  "description": "Kostenlose Browserspiele in einer 3D-Spielhalle mit Kinderhalle und Nachthalle.",
+  "lang": "de",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#0a1420",
+  "theme_color": "#0a1420",
+  "categories": ["games"],
+  "icons": [
+    { "src": "/symbol-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/symbol-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/symbol-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

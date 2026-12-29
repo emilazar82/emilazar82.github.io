@@ -3,6 +3,7 @@ import { baueFigur, studio } from './figur.js?v=3';
 import { Reflector } from './lib/Reflector.js?v=3';
 import { RoomEnvironment } from './lib/RoomEnvironment.js?v=3';
 import SPIELE from './spiele.js?v=14';
+import { heim, hinweis } from './app.js?v=1';
 import { codeFrage } from './schloss.js?v=1';
 
 const $ = i => document.getElementById(i);
@@ -369,11 +370,12 @@ function lauf(t) {
 let offen = false;
 lader.onLoad = () => {
   if (offen) return; offen = true; schritt(0); for (let i = 0; i < 60; i++) schritt(.016); $('info').textContent = 'Gleich geht es los';
-  const los = () => { if (fertig) return; try { renderer.render(szene, kamera); } catch (e) { window.notfall(); throw e; } fertig = window.halleFertig = true; $('laden').classList.add('weg'); setTimeout(() => $('laden').remove(), 700); mach('Wave'); ausHash(); };
+  const los = () => { if (fertig) return; try { renderer.render(szene, kamera); } catch (e) { window.notfall(); throw e; } fertig = window.halleFertig = true; $('laden').classList.add('weg'); setTimeout(() => $('laden').remove(), 700); mach('Wave'); hinweis(innerHeight < 500 ? 62 : 74); ausHash(); };
   renderer.compileAsync(szene, kamera).then(los, los); setTimeout(los, 6000);
 };
 // Direktlink wie /#year-one: der Roboter läuft gleich zu diesem Automaten
 function ausHash() { const s = SPIELE.find(s => '#' + s.id === location.hash); if (!s && location.hash !== '#erwachsene') return; wach(); const i = automaten.findIndex(a => a.sp === s);
+  if (s && s.ab18 && raum === 'k' && heim === s.id) return wechsel('e', s);      // zurück aus dem Spiel: der Code galt schon
   if (s && !s.ab18 && raum === 'e') return wechsel('k', s); if (i >= 0 && automaten[i].raum === raum) return gehZu(i); if (raum === 'k') { nachher = s || null; gehZu(TUER.k.nr); ankunft = tuerKnopf; } }
 addEventListener('hashchange', ausHash);
 requestAnimationFrame(lauf);

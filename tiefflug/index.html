@@ -639,5 +639,6 @@ function loop(t){requestAnimationFrame(loop);const raw=(t-lt)/1000;lt=t;if(mode=
   if(dt>.025){step(dt/2);step(dt/2)}else step(dt);draw()}
 if(window.__test)window.__test({G,step,draw,go,H,cx,vw,obs,B,inp,renderer,mode:()=>mode,setMode:m=>mode=m,roll,cam,clearObs,jet,setHinten:v=>hinten=v,setScale:v=>{scale=v;resize()},noSpawn:()=>nextS=1e12});else requestAnimationFrame(loop);
 </script>
+<script defer src="/heim.js"></script>
 </body>
 </html>
