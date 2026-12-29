@@ -64,17 +64,6 @@ export default [
   "url": "https://emilazar82.github.io/motorrad-pruegelrennen/"
  },
  {
-  "id": "freie-stadt",
-  "ab18": true,
-  "t": "Freie Stadt",
-  "art": "Open World",
-  "satz": "Vom Neuling zum König der Stadt.",
-  "ton": "#24104a",
-  "akz": "#4fdcff",
-  "at": "#00202b",
-  "url": "https://emilazar82.github.io/freie-stadt/"
- },
- {
   "id": "bibi-und-das-1x1",
   "t": "Bibi und das 1×1",
   "art": "Lern-Jump-and-Run",

@@ -2,14 +2,14 @@ import * as THREE from './lib/three.js';
 import { baueFigur, studio } from './figur.js?v=3';
 import { Reflector } from './lib/Reflector.js?v=3';
 import { RoomEnvironment } from './lib/RoomEnvironment.js?v=3';
-import SPIELE from './spiele.js?v=13';
+import SPIELE from './spiele.js?v=14';
 import { codeFrage } from './schloss.js?v=1';
 
 const $ = i => document.getElementById(i);
 let halt = false;
 const handy = matchMedia('(pointer:coarse)').matches || (navigator.maxTouchPoints > 0 && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent));
 // Diese zwei Spiele zeigen ihre Handy-Tasten mit #touch auf jedem Gerät sicher an
-if (handy) for (const s of SPIELE) if (/freie-stadt|motorrad-pruegelrennen/.test(s.id)) s.url += '#touch';
+if (handy) for (const s of SPIELE) if (/motorrad-pruegelrennen/.test(s.id)) s.url += '#touch';
 // Sparbetrieb für schwächere Handys und nach einem Absturz der Grafik
 let spar = handy && ((navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4);
 try { if (sessionStorage.getItem('halle-spar')) spar = true; } catch (_) {}
@@ -120,7 +120,7 @@ const G = {
   klappe: new THREE.BoxGeometry(.42, .4, .03), schlitz: new THREE.BoxGeometry(.07, .1, .02), boden: new THREE.PlaneGeometry(3.1, 2.7), hof: new THREE.PlaneGeometry(2.6, 2.1)
 };
 const M = { schwarz: new THREE.MeshStandardMaterial({ color: '#10141a', roughness: .42, metalness: .15 }), metall: new THREE.MeshStandardMaterial({ color: '#59636e', roughness: .35, metalness: .75 }), matt: new THREE.MeshStandardMaterial({ color: '#06080b', roughness: .8 }) };
-const titelBild = bild('titel.webp?v=9'), sicht = new THREE.MeshBasicMaterial({ visible: false });
+const titelBild = bild('titel.webp?v=10'), sicht = new THREE.MeshBasicMaterial({ visible: false });
 const SCHIRM_V = 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }';
 const SCHIRM_F = `uniform sampler2D map; uniform float t, an, s; varying vec2 vUv;
   void main(){ vec2 c=vUv*2.-1.; c*=1.+dot(c,c)*.035; if(abs(c.x)>1.||abs(c.y)>1.){ gl_FragColor=vec4(0.,0.,0.,1.); return; }
