@@ -1,0 +1,40 @@
+{
+ "name": "Kellerfaust",
+ "short_name": "Kellerfaust",
+ "description": "Box dich in der Ich-Sicht durch die Kellerliga: Kohlen-Bruno, Matrose Hein, Metzger Manni, Der Aal, Goldzahn Gino und zum Schluss Champion Eisen-Egon. Weich aus, kontere im richtigen Moment und hol dir den Meistergürtel. Gezeichnete Figuren, sechs Kampforte und drei Runden je Kampf.",
+ "lang": "de",
+ "start_url": "./",
+ "scope": "./",
+ "id": "/kellerfaust/",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "any",
+ "background_color": "#0d0814",
+ "theme_color": "#0d0814",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "symbol-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "symbol-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "symbol-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

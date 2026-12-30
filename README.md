@@ -9,6 +9,7 @@ https://emilazar82.github.io
 - `tiefflug/`: das Spiel selbst, eine HTML-Datei; Gelände, Texturen und Töne entstehen im Code, Three.js (MIT), Schrift Saira Condensed (OFL)
 - `mueckenalarm/`: das Spiel selbst; Figuren aus MakeHuman (CC0), Rest entsteht im Code (Quellen siehe `QUELLEN.md` dort)
 - `faustrecht/`: das Spiel selbst; Figuren aus MakeHuman (CC0), Schauplätze, Musik und Kampftechnik im Code (Quellen siehe `QUELLEN.md` dort)
+- `kellerfaust/`: das Spiel selbst; Figuren und Kampforte aus Gemini- und ElevenLabs-Bildern, Bewegungen aus ElevenLabs-Clips (Quellen siehe `QUELLEN.md` dort)
 - `regal/`: Übersicht mit allen Covern; `cover/`, `szene/`: ihre Bilder
 
 - `figur.js`: Roboter Joy, eigenes Modell samt Bewegungen

@@ -143,5 +143,16 @@ export default [
   "akz": "#ffd24a",
   "at": "#1c0a04",
   "url": "https://emilazar82.github.io/faustrecht/"
+ },
+ {
+  "id": "kellerfaust",
+  "ab18": true,
+  "t": "Kellerfaust",
+  "art": "Cartoon-Boxspiel",
+  "satz": "Sechs Kämpfe, ein Gürtel.",
+  "ton": "#33173d",
+  "akz": "#ffc81a",
+  "at": "#1d0f00",
+  "url": "https://emilazar82.github.io/kellerfaust/"
  }
 ];
