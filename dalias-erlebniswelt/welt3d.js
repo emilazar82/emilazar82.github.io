@@ -617,7 +617,7 @@ async function flug(){
    for(let i=0;i<7;i++)if(Math.random()<dt*34){const e=dr.rahmen(1).p;pf.an(q1.set(e.x+rnd(-.5,.5),e.y+(3-i)*.3,e.z),q2.set(rnd(-.5,.5),rnd(-.5,.5),2),RB[i].map(c=>c*2.2),1.5,-.4,.4)}
    const z0=zone(p.z)|0;if(z0!==zn&&p.z<0){zn=z0;X.hint(ZN[z0]);X.sag(ZN[z0]);const n=zn;setTimeout(()=>W===M&&zn===n&&!W.fertig&&X.hint(''),3200)}
    pf.step(dt);W.licht(q1.set(p.x,p.y-8,p.z-18));const po=hoch();kamera(q1.set(p.x*.86+mitte(p.z+20)*.14,p.y+(po?6.4:5.2),p.z+(po?17:13.5)),q2.set(p.x*.92+mitte(p.z-40)*.08,p.y+.8,p.z-18),dt,ende?1.6:7,turbo*9);
-   if(ende&&!W.fertig){W.fertig=1;X.stick(false);X.hint('Die ganze Welt ist wieder bunt!');X.sag('Die ganze Welt ist wieder bunt!');X.snd('win');(async()=>{await HP(3400);if(W!==M)return;X.hint('');await blende('Psst, Dalia! Mach die Augen zu …',900);W.aus();W=null;await fest()})()}})}
+   if(ende&&!W.fertig){W.fertig=1;X.sichern();X.stick(false);X.hint('Die ganze Welt ist wieder bunt!');X.sag('Die ganze Welt ist wieder bunt!');X.snd('win');(async()=>{await HP(3400);if(W!==M)return;X.hint('');await blende('Psst, Dalia! Mach die Augen zu …',900);W.aus();W=null;await fest()})()}})}
 const m4=new THREE.Matrix4();
 function blende(txt,ms){const b=document.getElementById('bl3');if(txt===null){b.style.opacity=0;return HP(ms).then(()=>{b.hidden=true;b.textContent=''})}b.hidden=false;b.textContent=txt;b.offsetWidth;b.style.opacity=1;if(txt)X.sag(txt);return HP(ms)}
 /* Teil 3: das große Überraschungsfest */
