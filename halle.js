@@ -2,7 +2,7 @@ import * as THREE from './lib/three.js';
 import { baueFigur, studio } from './figur.js?v=3';
 import { Reflector } from './lib/Reflector.js?v=3';
 import { RoomEnvironment } from './lib/RoomEnvironment.js?v=3';
-import SPIELE from './spiele.js?v=15';
+import SPIELE from './spiele.js?v=16';
 import { heim, hinweis } from './app.js?v=1';
 import { codeFrage } from './schloss.js?v=1';
 
@@ -121,7 +121,7 @@ const G = {
   klappe: new THREE.BoxGeometry(.42, .4, .03), schlitz: new THREE.BoxGeometry(.07, .1, .02), boden: new THREE.PlaneGeometry(3.1, 2.7), hof: new THREE.PlaneGeometry(2.6, 2.1)
 };
 const M = { schwarz: new THREE.MeshStandardMaterial({ color: '#10141a', roughness: .42, metalness: .15 }), metall: new THREE.MeshStandardMaterial({ color: '#59636e', roughness: .35, metalness: .75 }), matt: new THREE.MeshStandardMaterial({ color: '#06080b', roughness: .8 }) };
-const titelBild = bild('titel.webp?v=11'), sicht = new THREE.MeshBasicMaterial({ visible: false });
+const titelBild = bild('titel.webp?v=12'), sicht = new THREE.MeshBasicMaterial({ visible: false });
 const SCHIRM_V = 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }';
 const SCHIRM_F = `uniform sampler2D map; uniform float t, an, s; varying vec2 vUv;
   void main(){ vec2 c=vUv*2.-1.; c*=1.+dot(c,c)*.035; if(abs(c.x)>1.||abs(c.y)>1.){ gl_FragColor=vec4(0.,0.,0.,1.); return; }
@@ -136,12 +136,12 @@ function automat(sp, i, a, wo) {
   const g = new THREE.Group(), akz = farbe(sp.akz), hell = akz.clone().lerp(farbe('#fff'), .15);
   g.position.set(Math.sin(a) * RADIUS, 0, -Math.cos(a) * RADIUS); g.rotation.y = -a;
   const m = (geo, mat, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(geo, mat); o.position.set(x, y, z); g.add(o); return o; };
-  const seite = new THREE.MeshStandardMaterial({ map: bild('seite/' + sp.id + '.webp'), roughness: .38 }), kante = neon(akz, 1.05);
+  const seite = new THREE.MeshStandardMaterial({ map: bild('seite/' + sp.id + '.webp?v=2'), roughness: .38 }), kante = neon(akz, 1.05);
   for (const x of [-.61, .66]) { const o = m(seiteGeo, [seite, kante], x); o.castShadow = o.receiveShadow = true; }
   m(rumpfGeo, M.schwarz).castShadow = true;
   const ton = new THREE.MeshStandardMaterial({ color: farbe(sp.ton).lerp(farbe('#fff'), .07), roughness: .4 });
   m(G.front, ton).receiveShadow = true; m(G.pult, ton); m(G.rahmen, M.matt);
-  const schirm = new THREE.ShaderMaterial({ uniforms: { map: { value: bild('schirm/' + sp.id + '.webp') }, t: { value: 0 }, an: { value: 0 }, s: { value: i * 1.7 } }, vertexShader: SCHIRM_V, fragmentShader: SCHIRM_F }); m(G.schirm, schirm);
+  const schirm = new THREE.ShaderMaterial({ uniforms: { map: { value: bild('schirm/' + sp.id + '.webp?v=2') }, t: { value: 0 }, an: { value: 0 }, s: { value: i * 1.7 } }, vertexShader: SCHIRM_V, fragmentShader: SCHIRM_F }); m(G.schirm, schirm);
   const tg = G.titel.clone(), uv = tg.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setY(k, 1 - (i + 1 - uv.getY(k)) / N);
   const titel = new THREE.MeshBasicMaterial({ map: titelBild, toneMapped: false }); m(tg, titel);
   // Steuerpult

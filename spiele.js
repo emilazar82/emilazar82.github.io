@@ -33,9 +33,9 @@ export default [
  {
   "id": "myhood",
   "ab18": true,
-  "t": "myhood",
+  "t": "Der Rote Achat",
   "art": "Open World",
-  "satz": "Idar-Oberstein als offene Spielwelt.",
+  "satz": "Open World im echten Oberstein.",
   "ton": "#0c2f52",
   "akz": "#ffb52b",
   "at": "#231300",
